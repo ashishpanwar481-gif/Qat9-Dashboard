@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QAT Strength Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>globalThis.tailwind=globalThis.tailwind||{};tailwind.config={theme:{extend:{colors:{present:'#0D6846','present-container':'#D7F3E6','on-present-container':'#06472F',leave:'#A23F0F','leave-container':'#FFEDE7','on-leave-container':'#6C2400','light-primary':'#004954','light-primary-container':'#0F6270','light-surface':'#F6FAFB','light-surface-container':'#EAEFF0','light-surface-container-low':'#F0F4F5','light-on-surface':'#181C1D','light-on-surface-variant':'#3F484B','light-outline-variant':'#BFC8CB','light-inverse-surface':'#2C3132','light-inverse-on-surface':'#EDF1F2','light-inverse-primary':'#8DD1E1'},fontFamily:{display:['"Space Grotesk"','sans-serif'],body:['"Geist"','sans-serif'],mono:['"Geist Mono"','monospace']}}}};</script>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<style type="text/tailwindcss">
+:root{--o:#BFC8CB}
+@layer base{
+body{@apply bg-light-surface text-light-on-surface font-body text-[13px] antialiased}
+h1{@apply font-display text-xl md:text-2xl font-bold tracking-tight m-0}
+h2,h3{@apply font-display text-lg font-semibold m-0}
+a{@apply text-light-primary hover:underline}
+:focus-visible{@apply outline outline-2 outline-light-primary outline-offset-1}
+}
+@layer components{
+button{@apply cursor-pointer inline-flex items-center gap-1 border border-light-outline-variant bg-white rounded px-3 py-1.5 font-semibold transition-colors duration-100 hover:bg-light-surface-container-low}
+button.pri{@apply bg-light-primary border-light-primary text-white hover:bg-light-primary-container}
+button.chip{@apply rounded-sm px-2 py-1}
+button.chip.on{@apply bg-light-primary border-light-primary text-white}
+button.pill{@apply rounded-sm px-1.5 py-0.5 text-[11px] font-mono}
+button.pill.d{@apply bg-present-container border-present text-on-present-container}
+input,select{@apply border border-light-outline-variant rounded bg-white px-2 py-1.5 text-[13px] max-w-full focus:border-light-primary focus:ring-1 focus:ring-light-primary}
+input[type=checkbox]{@apply p-0 rounded-sm text-present focus:ring-present}
+label{@apply grid gap-1 text-xs font-semibold text-light-on-surface-variant}
+label.row{@apply flex text-light-on-surface}
+.top{@apply sticky top-0 z-20 bg-white border-b border-light-outline-variant px-4 md:px-6 py-4 flex flex-wrap items-center justify-between gap-4}
+.row{@apply flex flex-wrap items-center gap-2}
+main{@apply max-w-7xl mx-auto p-4 md:p-6 grid gap-8}
+.kpis{@apply grid grid-cols-1 md:grid-cols-3 gap-4}
+.k{@apply rounded border border-light-outline-variant bg-white p-6 flex flex-col justify-between gap-4}
+.k b{@apply font-display text-3xl md:text-5xl font-bold tabular-nums leading-none}
+.kh{@apply flex items-center justify-between font-semibold text-light-on-surface-variant}
+.cols{@apply grid grid-cols-1 lg:grid-cols-2 gap-6 items-start}
+.col{@apply rounded border border-light-outline-variant bg-light-surface-container-low grid gap-2 p-3}
+.col h3{@apply flex items-center justify-between p-1}
+.lst{@apply grid gap-2}
+.card{@apply rounded border border-light-outline-variant bg-white p-3 flex flex-wrap items-center justify-between gap-3 hover:border-light-primary transition-colors duration-100}
+.n{@apply font-semibold text-[15px]}
+.mut{@apply text-xs text-light-on-surface-variant}
+.tag{@apply font-mono text-xs bg-light-surface-container text-light-on-surface-variant rounded-sm px-1.5}
+.b{@apply inline-block font-mono text-xs rounded-sm px-2 py-1}
+.ok{@apply bg-present-container text-on-present-container}
+.lv{@apply bg-leave-container text-on-leave-container}
+.live{@apply font-mono text-xs rounded-sm px-2 py-0.5 bg-present-container text-on-present-container}
+.logo{@apply w-9 h-9 rounded bg-light-primary text-white flex items-center justify-center shrink-0}
+.material-symbols-outlined{@apply inline-block w-[1em] h-[1em] leading-none overflow-hidden whitespace-nowrap align-middle text-[18px]}
+dialog{@apply rounded border border-light-outline-variant bg-white text-light-on-surface p-0 w-[min(96vw,35rem)] max-h-[92vh]}
+dialog[open]{@apply flex flex-col}
+dialog.so{@apply m-0 ml-auto h-full max-h-none rounded-none border-y-0 border-r-0}
+dialog.big{width:min(100vw,72rem)}
+dialog.pw{width:min(100vw,48rem)}
+dialog form{@apply flex flex-col min-h-0}
+.dh{@apply flex items-center justify-between gap-2 px-4 md:px-6 py-4 border-b border-light-outline-variant}
+.db{@apply p-4 md:p-6 overflow-auto grid gap-4 content-start}
+.g{@apply grid grid-cols-1 sm:grid-cols-2 gap-4}
+.w{@apply col-span-full}
+table{@apply w-full border-collapse text-[13px]}
+th,td{@apply px-3 py-2.5 text-left whitespace-nowrap align-top border-b border-light-outline-variant}
+th{@apply bg-light-surface-container font-semibold text-light-on-surface-variant}
+.tw{@apply overflow-auto rounded border border-light-outline-variant}
+.s{position:sticky;left:0;box-shadow:2px 0 6px -2px rgba(0,0,0,.08)}
+th.s{@apply bg-light-surface-container}
+td.s{@apply bg-white}
+#toast{@apply fixed bottom-6 right-6 z-30 rounded bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2 flex items-center gap-4 shadow-lg}
+#toast button{@apply border-0 bg-transparent p-0 text-light-inverse-primary underline hover:bg-transparent}
+}
+dialog::backdrop{background:rgba(24,28,29,.45)}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<div id="login" class="min-h-screen flex items-center justify-center p-4"><form id="lf" class="w-full max-w-sm rounded border border-light-outline-variant bg-white p-6 grid gap-4"><div class="row" style="flex-wrap:nowrap"><span class="logo"><span class="material-symbols-outlined">shield_person</span></span><div><h1>QAT Strength Dashboard</h1><div class="mut">Sign in to continue</div></div></div><label>Email<input id="l-em" type="email" autocomplete="username" required></label><label>Password<input id="l-pw" type="password" autocomplete="current-password" required></label><div id="le" class="text-xs text-leave" role="alert"></div><button class="pri justify-center">Sign in</button></form></div>
+<div id="app" hidden>
+<header class="top"><div class="row" style="flex-wrap:nowrap"><span class="logo"><span class="material-symbols-outlined">shield_person</span></span><div><div class="row"><h1>QAT Strength Dashboard</h1><span class="live">LIVE</span></div><div class="mut">Personnel nominal roll</div></div></div>
+<div class="row"><input id="bs" type="search" placeholder="Search name, force no, unit…" aria-label="Search personnel">
+<button data-act="open" data-d="pd"><span class="material-symbols-outlined">calendar_month</span>Leave Planner <span id="hpc" class="tag">0</span></button>
+<button data-act="open" data-d="ld"><span class="material-symbols-outlined">assignment</span>Duty List</button><button class="pri" data-act="open" data-d="dd"><span class="material-symbols-outlined">badge</span>All Persons Details</button><button data-act="logout"><span class="material-symbols-outlined">logout</span>Log out</button></div></header>
+<main>
+<section class="kpis">
+<div class="k border-light-primary cursor-pointer hover:bg-light-surface-container-low" data-act="open" data-d="dd"><div class="kh text-light-primary"><span>Total Strength</span><span class="material-symbols-outlined">groups</span></div><div class="flex items-end justify-between gap-2"><b id="kt">38</b><span class="text-light-primary font-semibold inline-flex items-center gap-1">View all details<span class="material-symbols-outlined">arrow_forward</span></span></div></div>
+<div class="k"><div class="kh"><span>Present Strength</span><span class="b ok"><span class="material-symbols-outlined">person_check</span></span></div><div class="flex items-end justify-between gap-2"><b id="kp" class="text-present">38</b><span class="b ok" id="kpp"></span></div></div>
+<div class="k"><div class="kh"><span>On Leave</span><span class="b lv"><span class="material-symbols-outlined">event_busy</span></span></div><div class="flex items-end justify-between gap-2"><b id="kl" class="text-leave">0</b><span class="b lv" id="klp"></span></div></div>
+</section>
+<section class="lst">
+<div class="row" style="justify-content:space-between"><div><h2>Live Attendance Board</h2><div class="mut">Sorted by rank and seniority. Tap a button to update status.</div></div>
+<div class="row" id="chips"></div><button data-act="allp">Mark all present</button></div>
+<div class="cols">
+<div class="col"><h3><span>Present</span><span class="b ok" id="cp">0</span></h3><div class="lst" id="pl"></div></div>
+<div class="col"><h3><span>On Leave</span><span class="b lv" id="cl">0</span></h3><div class="lst" id="ll"></div></div>
+</div></section></main></div>
+
+<dialog id="dd" class="big so"><div class="dh"><h2>All Personnel Details</h2><button data-act="close" data-d="dd" aria-label="Close">✕</button></div>
+<div class="db"><div class="row"><span id="tabs" class="row"></span>
+<select id="di" aria-label="Specialty"><option value="all">All specialties</option><option>Writer</option><option>Drone Operator</option><option>HHTI</option><option value="none">Unassigned</option></select>
+<input id="ds" type="search" placeholder="Search force no, name, unit…"></div>
+<div class="tw"><table><thead><tr><th>SL / Force No.</th><th class="s">Rank &amp; Name</th><th>Specialty</th><th>Unit / Mobile</th><th>Arms / Butt / Body</th><th>Induction / Age</th><th>Status</th><th>AME / JDPT / ARCF</th></tr></thead><tbody id="tb"></tbody></table></div></div></dialog>
+
+<dialog id="ed"><form id="ef"><div class="dh"><h2>Update personnel details</h2><button type="button" data-act="close" data-d="ed" aria-label="Close">✕</button></div>
+<div class="db"><input type="hidden" id="e-sl"><div class="g">
+<label class="w">Full name<input id="e-name"></label>
+<label>Force no.<input id="e-force"></label><label>Rank<input id="e-rank" placeholder="e.g. SI/GD"></label>
+<label>Unit<input id="e-unit" placeholder="75 BN / 79 BN"></label><label>Mobile no.<input id="e-mob" inputmode="tel"></label>
+<label>Arms<input id="e-arms"></label><label>Butt no.<input id="e-butt"></label>
+<label>Body no.<input id="e-body"></label><label>Specialty<input id="e-int" placeholder="Writer, Drone Operator, HHTI"></label>
+<div class="w row"><label class="row"><input type="checkbox" id="e-ame">AME</label><label class="row"><input type="checkbox" id="e-jdpt1">JDPT Ph-1</label><label class="row"><input type="checkbox" id="e-jdpt2">JDPT Ph-2</label><label class="row"><input type="checkbox" id="e-arcf">ARCF</label></div>
+<div class="w row"><button type="button" data-act="preset" data-v="Writer">Writer</button><button type="button" data-act="preset" data-v="Drone Operator">Drone Operator</button><button type="button" data-act="preset" data-v="HHTI">HHTI</button><button type="button" data-act="preset" data-v="">Clear</button></div>
+</div></div>
+<div class="dh" style="border:0;border-top:1px solid var(--o);justify-content:flex-end"><button type="button" data-act="close" data-d="ed">Cancel</button><button class="pri">Save details</button></div></form></dialog>
+
+<dialog id="pd" class="so pw"><div class="dh"><h2>Leave Planner</h2><button data-act="close" data-d="pd" aria-label="Close">✕</button></div>
+<div class="db">
+<div class="card" style="display:grid"><div class="row" style="justify-content:space-between"><b>Check present strength by date</b><input id="p-chk" type="date" aria-label="Date"></div>
+<div class="row"><span class="b ok">Present <b id="c-pr"></b></span><span class="b lv">Planned leave <b id="c-lv"></b></span></div><div class="mut" id="c-nm"></div></div>
+<div class="lst"><div class="row" style="justify-content:space-between"><b>Strength forecast</b><select id="f-h" aria-label="Days ahead"><option value="30">Next 30 days</option><option value="60" selected>Next 60 days</option><option value="90">Next 90 days</option><option value="180">Next 180 days</option></select></div><div class="mut" id="f-sum"></div><div class="mut">Based on today's status and the scheduled leave. Leave marked by hand without a plan is not carried into future days.</div><div class="lst" id="f-list"></div></div>
+<form id="tf" class="g card" style="display:grid"><b class="w">Strength target</b>
+<span class="w mut">Example: on 1 Jan at least 20 must be present. Every leave you schedule is counted against it, and a leave that would break the target is blocked.</span>
+<label>From date<input id="t-from" type="date" required></label><label>To date (optional)<input id="t-to" type="date"></label>
+<label>Present strength needed<input id="t-min" type="number" min="0" inputmode="numeric" required></label>
+<button class="pri" style="align-self:end;justify-content:center">Set target</button></form>
+<div class="lst" id="t-list"></div>
+<form id="pf" class="g"><b class="w">Schedule new leave</b><span class="w mut">Status changes to On Leave on the from date and back to Present after the to date, automatically. If someone returns early, tap Mark present.</span>
+<label class="w">Personnel<select id="p-sl" required></select></label>
+<label>Leave type<select id="p-type"><option>EL (Earned Leave)</option><option>CL (Casual Leave)</option><option>Medical Leave</option><option>Course / Duty</option><option>Other</option></select></label>
+<label>Remarks (optional)<input id="p-note"></label>
+<label>From date<input id="p-from" type="date" required></label><label>To date<input id="p-to" type="date" required></label>
+<span class="w mut" id="p-imp">Select dates to preview present strength</span>
+<button class="pri w">Schedule leave</button></form>
+<b>Scheduled leave</b><div class="lst" id="plist"></div></div></dialog>
+
+<dialog id="ld" class="big so"><div class="dh"><h2>Duty List</h2><button data-act="close" data-d="ld" aria-label="Close">✕</button></div>
+<div class="db">
+<div class="g"><label class="w">Heading<input id="d-title" placeholder="e.g. DUTY LIST FOR (unit name)"></label><label>Date<input id="d-date" type="date"></label><label>Contacts line<input id="d-con" placeholder="01. COMMANDER MOB NO-…  02. HC/RO MOB NO-…"></label></div>
+<div class="row"><input id="d-q" type="search" placeholder="Search to pick…"><button data-act="dsort">Sort by rank</button><span class="mut" id="d-cnt"></span></div>
+<div class="g"><div class="lst"><b>Pick personnel</b><div class="lst" id="d-pick"></div></div><div class="lst"><b>Selected (print order)</b><div class="lst" id="d-sel"></div></div></div>
+<div class="lst"><b>Not in this list</b><div id="d-not"></div></div>
+<div class="lst"><b>Equipment list</b><div class="row" id="d-eqs"></div><div class="row"><input id="d-eqn" placeholder="New equipment name"><button data-act="eqadd">+ Add</button></div></div>
+<div class="lst"><div class="row"><b>SOG / J&amp;K Police</b><button data-act="sogadd">+ Add</button></div><div class="lst" id="d-sog"></div></div>
+<label class="row"><input type="checkbox" id="d-lv">Also print on-leave names at the bottom of the PDF</label>
+<button class="pri" data-act="pdf" style="justify-content:center"><span class="material-symbols-outlined">picture_as_pdf</span>Download PDF</button>
+</div></dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button data-act="undo" id="tu">Undo</button></div>
+
+<!-- Firebase: sign-in and live data -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+(()=>{
+const CFG={apiKey:'AIzaSyCeEvwgy2mf8FaB9xxxCfqDf1ItDi5HrzQ',authDomain:'qat-database.firebaseapp.com',databaseURL:'https://qat-database-default-rtdb.firebaseio.com',projectId:'qat-database',storageBucket:'qat-database.firebasestorage.app',messagingSenderId:'603431002241',appId:'1:603431002241:web:107ff766a57495edcbad80'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d?d.split('-').reverse().join('/'):'';
+const hm=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const rp=r=>{r=(r||'').trim().toUpperCase();if(!r)return 99;if(r==='AC'||r.startsWith('AC/'))return 1;if(r.startsWith('INSP'))return 2;if(r.startsWith('ASI'))return 4;if(r.startsWith('SI'))return 3;if(r.startsWith('HC'))return 5;if(r.startsWith('CT'))return 6;return 50};
+const sort=l=>[...l].sort((a,b)=>rp(a.rank)-rp(b.rank)||(a.forceNo&&b.forceNo?a.forceNo.localeCompare(b.forceNo,undefined,{numeric:true}):a.forceNo?-1:b.forceNo?1:0)||a.sl-b.sl);
+const norm=p=>({interest:'',checkIn:'',status:'present',ame:false,jdpt1:false,jdpt2:false,arcf:false,auto:'',skip:'',...p,sl:+p.sl});
+const cat=p=>!p.name?'Pending':(p.unit||'Attached');
+const nm=(p,i)=>p.name||(rp(p.rank)===2?'Inspector (details pending)':'Slot #'+(i||p.sl)+' (details pending)');
+const match=(p,s)=>!s||[p.sl,p.name,p.forceNo,p.rank,p.unit,p.mob,p.interest,cat(p)].some(v=>String(v||'').toLowerCase().includes(s.toLowerCase()));
+
+const DEF=['W/SET','BINOCULARS','DRONE','TRACKER','F/KIT','S.PHONE'],newDuty=()=>({title:'',contacts:'',sog:[],picks:[],equip:[...DEF]});
+let duty=newDuty(),targets=[],eqOpen=-1,dutyLoaded=false,roster=[],plans=[],ts=0,db=null,loaded=false,team='All',q='',dst='all',dint='all',dq='',last=null,timer=null;
+const get=sl=>roster.find(p=>p.sl===sl);
+const act=sl=>{const d=today();return plans.find(x=>x.sl===sl&&x.from<=d&&d<=x.to)};
+function arrive(p){p.status='present';p.checkIn=hm();const a=act(p.sl);if(a)p.skip=a.id;p.auto=''}
+function applyPlans(){const d=today();let ch=false;
+roster.forEach(p=>{const a=act(p.sl);
+if(a&&p.skip!==a.id&&p.status==='present'){p.status='leave';p.checkIn='';p.auto=a.id;ch=true}
+else if(!a&&p.auto){if(p.status==='leave'){p.status='present';p.checkIn=hm()}p.auto='';ch=true}
+if(p.skip&&!(a&&a.id===p.skip)){p.skip='';ch=true}});return ch}
+const local=()=>{};
+function save(){if(!loaded)return;applyPlans();roster=sort(roster);ts=Date.now();local();if(db)db.update({roster,leavePlans:plans,targets,updatedAt:ts}).catch(e=>console.error('Sync error',e));render()}
+function toast(m,undo){$('tm').textContent=m;$('tu').hidden=!undo;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4000)}
+const open=d=>d.showModal?d.showModal():d.setAttribute('open','');
+const shut=d=>d.close?d.close():d.removeAttribute('open');
+
+function card(p,i){const pr=p.status==='present',pn=plans.find(x=>x.sl===p.sl);
+const meta=[p.rank||'—',p.unit||(p.name?'Attached':'—'),pr?(p.checkIn?'In '+p.checkIn:''):'On leave',pn?'Planned '+fmt(pn.from)+' to '+fmt(pn.to):''].filter(Boolean).join(' · ');
+return `<article class="card"><div><div class="row"><span class="tag">#${String(i).padStart(2,'0')}</span><span class="n${p.name?'':' mut'}">${esc(nm(p,i))}</span><span class="tag">${esc(p.forceNo||'—')}</span>${p.interest?`<span class="tag">${esc(p.interest)}</span>`:''}</div><div class="mut">${esc(meta)}</div></div>
+<div class="row"><button data-act="edit" data-sl="${p.sl}">Edit</button><button class="${pr?'':'pri'}" data-act="tog" data-sl="${p.sl}"><span class="material-symbols-outlined">${pr?'logout':'check_circle'}</span>${pr?'Mark on leave':'Mark present'}</button></div></article>`}
+function board(){const t=roster.length,pa=roster.filter(p=>p.status==='present'),la=roster.filter(p=>p.status!=='present'),pc=t?Math.round(pa.length/t*100):0;
+$('kt').textContent=t;$('kp').textContent=pa.length;$('kl').textContent=la.length;$('kpp').textContent=pc+'% on duty';$('klp').textContent=(100-pc)+'% away';
+const f=p=>(team==='All'||cat(p)===team)&&match(p,q),fp=pa.filter(f),fl=la.filter(f);
+$('cp').textContent=fp.length;$('cl').textContent=fl.length;
+$('pl').innerHTML=fp.map((p,i)=>card(p,i+1)).join('')||'<p class="mut">No one matches this filter.</p>';
+$('ll').innerHTML=fl.map((p,i)=>card(p,i+1)).join('')||'<p class="mut">No one is on leave.</p>';
+$('chips').innerHTML=['All','75 BN','79 BN','Attached','Pending'].map(v=>`<button class="chip${v===team?' on':''}" data-act="chip" data-v="${v}">${v}</button>`).join('')}
+function drawer(){const t=roster.length,np=roster.filter(p=>p.status==='present').length;
+$('tabs').innerHTML=[['all','All',t],['present','Present',np],['leave','On Leave',t-np]].map(a=>`<button class="chip${a[0]===dst?' on':''}" data-act="tab" data-v="${a[0]}">${a[1]} (${a[2]})</button>`).join('');
+const rows=roster.filter(p=>(dst==='all'||(dst==='present')===(p.status==='present'))&&(dint==='all'||(dint==='none'?!p.interest:p.interest.toLowerCase()===dint.toLowerCase()))&&match(p,dq));
+const pill=(p,f,l)=>`<button class="pill${p[f]?' d':''}" data-act="comp" data-sl="${p.sl}" data-f="${f}">${l}: ${p[f]?'✓':'×'}</button>`;
+$('tb').innerHTML=rows.map((p,i)=>{const pr=p.status==='present';return `<tr><td>#${String(i+1).padStart(2,'0')}<br><span class="mut">${esc(p.forceNo||'—')}</span></td>
+<td class="s"><b>${esc(p.rank||'—')}</b><br>${esc(nm(p,i+1))}</td><td>${esc(p.interest||'—')}</td>
+<td>${esc(p.unit||(p.name?'Attached':'—'))}<br>${p.mob?`<a href="tel:${esc(p.mob)}">${esc(p.mob)}</a>`:'—'}</td>
+<td>${p.arms?esc(p.arms)+' · B:'+esc(p.butt||'—')+' · '+esc(p.body||'—'):'—'}<br><span class="mut">Mag ${esc(p.mag||'—')} / Amns ${esc(p.amns||'—')}</span></td>
+<td>${esc(p.induction||'—')}<br><span class="mut">Age ${esc(p.age||'—')}</span></td>
+<td><span class="b ${pr?'ok':'lv'}">${pr?'Present':'On leave'}</span><br><button data-act="tog" data-sl="${p.sl}">${pr?'Mark on leave':'Mark present'}</button> <button data-act="edit" data-sl="${p.sl}">Edit</button></td>
+<td>${pill(p,'ame','AME')} ${pill(p,'arcf','ARCF')}<br>${pill(p,'jdpt1','JDPT1')} ${pill(p,'jdpt2','JDPT2')}</td></tr>`}).join('')||'<tr><td colspan="8">No personnel match the current filter.</td></tr>'}
+const onLeave=d=>[...new Set(plans.filter(x=>x.from<=d&&d<=x.to).map(x=>x.sl))];
+const days=(f,t)=>{const a=[];let d=new Date(f+'T00:00:00Z');const e=new Date(t+'T00:00:00Z');while(d<=e&&a.length<400){a.push(d.toISOString().slice(0,10));d=new Date(d.getTime()+864e5)}return a};
+function violation(sl,f,t){const N=roster.length;for(const g of targets)for(const d of days(f,t)){if(d<g.from||d>g.to)continue;const c=new Set([...onLeave(d),sl]).size;if(N-c<g.min)return{d,present:N-c,min:g.min}}return null}
+function tgtStat(g){const N=roster.length,mx=Math.max(0,...days(g.from,g.to).map(d=>onLeave(d).length));return{allowed:N-g.min,used:mx,left:N-g.min-mx}}
+function forecast(){const N=roster.length,H=+($('f-h').value||60),d0=today(),ds=days(d0,new Date(Date.parse(d0+'T00:00:00Z')+(H-1)*864e5).toISOString().slice(0,10));
+const rows=ds.map((d,i)=>({d,ids:(i===0?roster.filter(p=>p.status!=='present').map(p=>p.sl):onLeave(d)).sort((a,b)=>a-b),tg:targets.filter(g=>g.from<=d&&d<=g.to)}));
+const gr=[];rows.forEach(r=>{const k=r.ids.join(',')+'|'+r.tg.map(g=>g.id).join(',');const l=gr[gr.length-1];if(l&&l.k===k){l.e=r.d;l.n++}else gr.push({k,s:r.d,e:r.d,n:1,ids:r.ids,tg:r.tg})});
+let lo=gr[0];gr.forEach(g=>{if(g.ids.length>lo.ids.length)lo=g});
+$('f-sum').textContent=lo?'Lowest in the next '+H+' days: '+(N-lo.ids.length)+'/'+N+' present ('+fmt(lo.s)+(lo.e!==lo.s?' to '+fmt(lo.e):'')+')':'';
+$('f-list').innerHTML=gr.map(g=>{const pr=N-g.ids.length,bad=g.tg.some(t=>pr<t.min),pct=N?Math.round(pr/N*100):0;
+return `<div class="card" style="display:grid;gap:6px"><div class="row" style="justify-content:space-between"><div class="n">${fmt(g.s)}${g.e!==g.s?' to '+fmt(g.e):''} <span class="mut">(${g.n} day${g.n>1?'s':''})</span></div><div class="row"><span class="b ${bad?'lv':'ok'}">${pr}/${N} present</span>${g.tg.length?`<span class="tag">target ${g.tg.map(t=>t.min).join(', ')}</span>`:''}</div></div><div style="height:8px;border-radius:4px;background:#EAEFF0"><div style="height:8px;border-radius:4px;width:${pct}%;background:${bad?'#A23F0F':'#0D6846'}"></div></div>${g.ids.length?`<div class="row">${g.ids.map(sl=>{const p=get(sl);return p?`<span class="tag">${esc(p.name?p.rank+' '+p.name:'Slot '+sl)}</span>`:''}).join('')}</div>`:''}</div>`}).join('')||'<p class="mut">No data.</p>'}
+function prev(){const f=$('p-from').value,t=$('p-to').value,el=$('p-imp');if(!f||!t||t<f){el.textContent='Select dates to preview present strength';return}
+const sl=+$('p-sl').value,N=roster.length,vi=violation(sl,f,t);
+el.textContent='On '+fmt(f)+': present '+(N-new Set([...onLeave(f),sl]).size)+'/'+N+(vi?' · BLOCKED: on '+fmt(vi.d)+' only '+vi.present+' present, target '+vi.min:'')}
+function planner(){$('hpc').textContent=plans.length;
+const sel=$('p-sl'),cur=sel.value;sel.innerHTML=roster.filter(p=>p.name).map(p=>`<option value="${p.sl}">${esc(p.rank)} ${esc(p.name)}</option>`).join('');if(cur)sel.value=cur;
+const ids=onLeave($('p-chk').value),t=roster.length;
+$('c-pr').textContent=(t-ids.length)+'/'+t;$('c-lv').textContent=ids.length;
+$('c-nm').textContent=ids.length?'On leave: '+ids.map(i=>nm(get(i))).join(', '):'All '+t+' personnel available on this date.';
+$('plist').innerHTML=[...plans].sort((a,b)=>a.from.localeCompare(b.from)).map(x=>{const p=get(x.sl);return `<div class="card"><div><div class="n">${esc(p?nm(p):'Unknown')}</div><div class="mut">${esc(x.type)} · ${fmt(x.from)} to ${fmt(x.to)}${x.note?' · '+esc(x.note):''}</div></div><button data-act="del" data-id="${esc(x.id)}">Remove</button></div>`}).join('')||'<p class="mut">No leave scheduled yet.</p>';
+$('t-list').innerHTML=[...targets].sort((a,b)=>a.from.localeCompare(b.from)).map(g=>{const st=tgtStat(g);return `<div class="card"><div><div class="n">${fmt(g.from)}${g.to!==g.from?' to '+fmt(g.to):''} · need ${g.min} present</div><div class="mut">Allowed on leave ${st.allowed} · planned ${st.used} · ${st.left<0?'<b class="text-leave">'+(-st.left)+' over the limit</b>':st.left+' slot'+(st.left===1?'':'s')+' left'}</div></div><button data-act="tdel" data-id="${esc(g.id)}">Remove</button></div>`}).join('')||'<p class="mut">No target set.</p>';
+forecast();prev()}
+function render(){board();drawer();planner();dutyUI()}
+
+function toggle(sl){const p=get(sl);if(!p)return;last={sl,s:p.status,c:p.checkIn,a:p.auto,k:p.skip};
+if(p.status==='present'){p.status='leave';p.checkIn='';p.auto=''}else arrive(p);
+save();toast(nm(p)+' marked '+(p.status==='present'?'present':'on leave')+' · Present: '+roster.filter(x=>x.status==='present').length,true)}
+const EF={name:'e-name',forceNo:'e-force',rank:'e-rank',unit:'e-unit',mob:'e-mob',arms:'e-arms',butt:'e-butt',body:'e-body',interest:'e-int'},CF=['ame','jdpt1','jdpt2','arcf'];
+function editOpen(sl){const p=get(sl);if(!p)return;$('e-sl').value=sl;for(const k in EF)$(EF[k]).value=p[k]||'';CF.forEach(f=>$('e-'+f).checked=!!p[f]);open($('ed'))}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,sl=+t.dataset.sl;
+if(a==='tog')toggle(sl);
+else if(a==='comp'){const p=get(sl),f=t.dataset.f;p[f]=!p[f];save();toast(nm(p)+': '+f.toUpperCase()+' '+(p[f]?'done':'not done'))}
+else if(a==='edit')editOpen(sl);
+else if(a==='chip'){team=t.dataset.v;board()}
+else if(a==='tab'){dst=t.dataset.v;drawer()}
+else if(a==='open'){if(t.dataset.d==='ld'){$('d-title').value=duty.title;$('d-con').value=duty.contacts;dutyUI()}open($(t.dataset.d))}
+else if(a==='close')shut($(t.dataset.d));
+else if(a==='del'){plans=plans.filter(x=>x.id!==t.dataset.id);save();toast('Leave removed')}
+else if(a==='undo'&&last){const p=get(last.sl);p.status=last.s;p.checkIn=last.c;p.auto=last.a;p.skip=last.k;last=null;save();$('toast').hidden=true}
+else if(a==='allp'){roster.forEach(p=>{if(p.status!=='present')arrive(p)});save();toast('Everyone marked present')}
+else if(a==='eqopen'){eqOpen=eqOpen===+t.dataset.i?-1:+t.dataset.i;dutyUI()}
+else if(a==='eqtog'){const x=duty.picks[+t.dataset.i],n=duty.equip[+t.dataset.e];if(x&&n){x.items=x.items||[];const k=x.items.indexOf(n);if(k<0)x.items.push(n);else x.items.splice(k,1);dutyUI()}}
+else if(a==='eqadd'){const n=$('d-eqn').value.trim();if(n){if(!duty.equip.some(e=>e.toLowerCase()===n.toLowerCase()))duty.equip.push(n);$('d-eqn').value='';saveDuty();dutyUI()}}
+else if(a==='eqdel'){const n=duty.equip[+t.dataset.e];if(n!==undefined){duty.equip.splice(+t.dataset.e,1);duty.picks.forEach(x=>{x.items=(x.items||[]).filter(k=>k!==n)});saveDuty();dutyUI()}}
+else if(a==='tdel'){targets=targets.filter(x=>x.id!==t.dataset.id);save();toast('Target removed')}
+else if(a==='up')mv(+t.dataset.i,+t.dataset.i-1)
+else if(a==='dn')mv(+t.dataset.i,+t.dataset.i+1)
+else if(a==='rm'){eqOpen=-1;duty.picks.splice(+t.dataset.i,1);dutyUI()}
+else if(a==='dsort'){const o=roster.map(p=>p.sl);duty.picks.sort((x,y)=>o.indexOf(x.sl)-o.indexOf(y.sl));eqOpen=-1;dutyUI()}
+else if(a==='sogadd'){duty.sog.push({rank:'CT',name:'',belt:'',mob:''});dutyUI()}
+else if(a==='sogdel'){duty.sog.splice(+t.dataset.i,1);dutyUI()}
+else if(a==='pdf')makePdf()
+else if(a==='logout'){if(window.firebase)firebase.auth().signOut()}
+else if(a==='preset')$('e-int').value=t.dataset.v});
+$('ef').addEventListener('submit',e=>{e.preventDefault();const p=get(+$('e-sl').value);if(!p)return;
+for(const k in EF)p[k]=$(EF[k]).value.trim();CF.forEach(f=>p[f]=$('e-'+f).checked);save();shut($('ed'));toast('Details saved')});
+$('pf').addEventListener('submit',e=>{e.preventDefault();const f=$('p-from').value,t=$('p-to').value;
+if(t<f){toast('To date is before from date');return}
+const vi=violation(+$('p-sl').value,f,t);if(vi){toast('Not allowed: on '+fmt(vi.d)+' only '+vi.present+' would be present, target is '+vi.min+'.');return}
+plans.push({id:Date.now().toString(36),sl:+$('p-sl').value,type:$('p-type').value,note:$('p-note').value.trim(),from:f,to:t});$('p-note').value='';save();toast('Leave scheduled')});
+$('tf').addEventListener('submit',e=>{e.preventDefault();const f=$('t-from').value,t=$('t-to').value||f,m=+$('t-min').value;
+if(t<f){toast('To date is before from date');return}
+if(m>roster.length){toast('Target is more than total strength ('+roster.length+').');return}
+targets.push({id:Date.now().toString(36),from:f,to:t,min:m});$('t-min').value='';save();toast('Target set')});
+$('bs').addEventListener('input',e=>{q=e.target.value.trim();board()});
+$('ds').addEventListener('input',e=>{dq=e.target.value.trim();drawer()});
+$('di').addEventListener('change',e=>{dint=e.target.value;drawer()});
+$('p-chk').addEventListener('change',planner);
+$('f-h').addEventListener('change',forecast);
+['p-from','p-to','p-sl'].forEach(id=>$(id).addEventListener('change',prev));
+$('p-chk').value=today();
+
+function dutyUI(){if(eqOpen>=duty.picks.length)eqOpen=-1;const s=new Set(duty.picks.map(x=>x.sl)),ql=($('d-q').value||'').trim();
+$('d-pick').innerHTML=roster.filter(p=>p.name&&match(p,ql)).map(p=>{const on=p.status==='present';return `<label class="row"><input type="checkbox" data-pick="${p.sl}"${s.has(p.sl)?' checked':''}${on?'':' disabled'}><span>${esc(p.rank)} ${esc(p.name)}</span>${on?'':'<span class="b lv">On leave</span>'}</label>`}).join('')||'<p class="mut">No match.</p>';
+$('d-sel').innerHTML=duty.picks.map((x,i)=>{const p=get(x.sl);if(!p)return'';const it=x.items||[];
+return `<div class="card" style="display:grid;gap:8px"><div class="row" style="justify-content:space-between"><div class="n">${i+1}. ${esc(p.rank)} ${esc(nm(p))}${p.status==='present'?'':' <span class="b lv">On leave</span>'}</div><div class="row"><button data-act="up" data-i="${i}">↑</button><button data-act="dn" data-i="${i}">↓</button><button data-act="rm" data-i="${i}">Remove</button></div></div>
+<div class="row">${it.map(n=>`<span class="tag">${esc(n)}</span>`).join('')}<button class="${i===eqOpen?'pri':''}" data-act="eqopen" data-i="${i}">${i===eqOpen?'Done':'+ Equipment'}</button></div>
+${i===eqOpen?`<div class="row">${duty.equip.map((n,j)=>`<button class="chip${it.includes(n)?' on':''}" data-act="eqtog" data-i="${i}" data-e="${j}">${esc(n)}</button>`).join('')||'<span class="mut">Add equipment below first.</span>'}</div><input data-eq="${x.sl}" value="${esc(x.eq)}" placeholder="Other (type if not in list)">`:''}</div>`}).join('')||'<p class="mut">Nobody selected yet.</p>';
+$('d-eqs').innerHTML=duty.equip.map((n,j)=>`<button class="chip" data-act="eqdel" data-e="${j}" title="Remove from list">${esc(n)} ✕</button>`).join('')||'<span class="mut">No equipment in the list.</span>';
+$('d-sog').innerHTML=duty.sog.map((r,i)=>`<div class="card"><input data-sog="${i}" data-f="rank" value="${esc(r.rank)}" placeholder="Rank" style="width:4.5rem"><input data-sog="${i}" data-f="name" value="${esc(r.name)}" placeholder="Name" style="flex:1;min-width:8rem"><input data-sog="${i}" data-f="belt" value="${esc(r.belt)}" placeholder="Belt no" style="width:7rem"><input data-sog="${i}" data-f="mob" value="${esc(r.mob)}" placeholder="Mobile" inputmode="tel" style="width:8rem"><button data-act="sogdel" data-i="${i}">✕</button></div>`).join('')||'<p class="mut">None added.</p>';
+const lv=roster.filter(p=>p.name&&p.status!=='present'),fr=roster.filter(p=>p.name&&p.status==='present'&&!s.has(p.sl)),d0=today();
+$('d-not').innerHTML=`<div class="mut">On leave, cannot be added (${lv.length})</div><div class="row">${lv.map(p=>{const pl=plans.find(x=>x.sl===p.sl&&x.from<=d0&&d0<=x.to);return `<span class="b lv">${esc(p.rank+' '+p.name)}${pl?' · till '+fmt(pl.to):''}</span>`}).join('')||'<span class="mut">Nobody.</span>'}</div><div class="mut" style="margin-top:6px">Present but not selected (${fr.length})</div><div class="row">${fr.map(p=>`<span class="tag">${esc(p.rank+' '+p.name)}</span>`).join('')||'<span class="mut">Nobody.</span>'}</div>`;
+$('d-cnt').textContent=duty.picks.length+' selected'}
+function saveDuty(){if(db)db.child('duty').set(duty).catch(e=>console.error('Duty save error',e))}
+function mv(i,j){eqOpen=-1;const a=duty.picks;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];dutyUI()}
+function makePdf(){const J=window.jspdf;if(!J||!J.jsPDF){toast('PDF library did not load. Check your internet.');return}
+const rows=duty.picks.map(x=>({p:get(x.sl),eq:[...(x.items||[]),x.eq].filter(Boolean).join(', ')})).filter(r=>r.p&&r.p.status==='present'),skipped=duty.picks.length-rows.length;
+if(!rows.length&&!duty.sog.length){toast('Select at least one person first.');return}
+const doc=new J.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),pw=doc.internal.pageSize.getWidth(),red=[200,0,0],d2=n=>String(n).padStart(2,'0');
+const ST={font:'times',fontSize:9,cellPadding:1.2,lineColor:[0,0,0],lineWidth:.2,textColor:0},HS={fillColor:255,textColor:0,fontStyle:'normal'};
+const ul=(t,x,y,al)=>{doc.setTextColor(...red);doc.setFont('times','normal');doc.setFontSize(10);doc.text(t,x,y,{align:al});const w=doc.getTextWidth(t),x0=al==='center'?x-w/2:x;doc.setDrawColor(...red);doc.setLineWidth(.2);doc.line(x0,y+1,x0+w,y+1)};
+ul((duty.title.trim()||'DUTY LIST')+' DTD:'+fmt($('d-date').value||today()),pw/2,12,'center');let y=16;
+if(rows.length){doc.autoTable({startY:y,theme:'grid',head:[['SL/ NO.','ForceNo','Rank','Name','T/W','ButtNo','BodyNo','Mag','Amns','SplEQPT']],body:rows.map((r,i)=>[d2(i+1),r.p.forceNo,r.p.rank,r.p.name,r.p.arms,r.p.butt,r.p.body,r.p.mag,r.p.amns,r.eq||'']),styles:ST,headStyles:HS,margin:{left:10,right:10}});y=doc.lastAutoTable.finalY+6}
+if(duty.sog.length){if(y>170){doc.addPage();y=15}ul('SOGJ&KPOLICEDETAILS',10,y,'left');doc.autoTable({startY:y+3,theme:'grid',head:[['SLNO','RANK','NAME','BELTNO','MOBNO']],body:duty.sog.map((r,i)=>[d2(i+1),r.rank,r.name,r.belt,r.mob]),tableWidth:'wrap',styles:ST,headStyles:HS,margin:{left:10,right:10}});y=doc.lastAutoTable.finalY+6}
+if(duty.contacts.trim()){if(y>190){doc.addPage();y=15}const L=doc.splitTextToSize(duty.contacts.trim(),pw-20);doc.setTextColor(...red);doc.setFont('times','normal');doc.setFontSize(9);doc.text(L,10,y);y+=L.length*4+4}
+const cnt={};rows.forEach(r=>{const k=(r.p.rank||'-').trim();cnt[k]=(cnt[k]||0)+1});
+const keys=Object.keys(cnt).sort((a,b)=>rp(a)-rp(b)||a.localeCompare(b)),head=[...keys],body=keys.map(k=>d2(cnt[k]));
+if(duty.sog.length){head.push('SOG');body.push(d2(duty.sog.length))}
+head.push('TOTAL');body.push(d2(rows.length+duty.sog.length));
+if(y>190){doc.addPage();y=15}
+doc.autoTable({startY:y,theme:'grid',head:[head],body:[body],tableWidth:'wrap',styles:ST,headStyles:HS,margin:{left:10,right:10}});
+if($('d-lv').checked){const lv=roster.filter(p=>p.name&&p.status!=='present');if(lv.length){let y2=doc.lastAutoTable.finalY+6;if(y2>195){doc.addPage();y2=15}const T=doc.splitTextToSize('ON LEAVE ('+lv.length+'): '+lv.map(p=>p.rank+' '+p.name).join(', '),pw-20);doc.setTextColor(0);doc.setFont('times','normal');doc.setFontSize(9);doc.text(T,10,y2)}}
+doc.save('duty-list-'+($('d-date').value||today())+'.pdf');
+saveDuty();
+toast(skipped?skipped+' person(s) on leave were left out of the PDF.':'PDF downloaded.')}
+$('d-title').addEventListener('input',e=>{duty.title=e.target.value});
+$('d-con').addEventListener('input',e=>{duty.contacts=e.target.value});
+$('d-q').addEventListener('input',dutyUI);
+$('d-date').value=today();
+document.addEventListener('change',e=>{const c=e.target;if(c.dataset&&c.dataset.pick){const sl=+c.dataset.pick;if(c.checked){if(!duty.picks.some(x=>x.sl===sl))duty.picks.push({sl,eq:''})}else{duty.picks=duty.picks.filter(x=>x.sl!==sl);eqOpen=-1}dutyUI()}});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset)return;if(t.dataset.eq){const x=duty.picks.find(x=>x.sl===+t.dataset.eq);if(x)x.eq=t.value}else if(t.dataset.sog!==undefined&&t.dataset.f&&duty.sog[+t.dataset.sog])duty.sog[+t.dataset.sog][t.dataset.f]=t.value});
+function start(){db=firebase.database().ref('qat_5a_dashboard');
+db.on('value',s=>{const v=s.val();
+if(!v||!v.roster){loaded=false;roster=[];plans=[];render();toast('No data found in the database. Import the roster JSON first.');return}
+if(v.duty&&!dutyLoaded){duty={title:v.duty.title||'',contacts:v.duty.contacts||'',sog:Object.values(v.duty.sog||{}),picks:Object.values(v.duty.picks||{}).map(x=>({...x,items:Object.values(x.items||{})})),equip:v.duty.equip?Object.values(v.duty.equip):[...DEF]};dutyLoaded=true;dutyUI()}
+if(loaded&&(v.updatedAt||0)<=ts)return;
+roster=sort(Object.values(v.roster).map(norm));plans=Object.values(v.leavePlans||{});targets=Object.values(v.targets||{});ts=v.updatedAt||0;loaded=true;
+if(applyPlans())save();else render()},()=>toast('Access denied for this account.'))}
+function stop(){if(db){db.off();db=null}roster=[];plans=[];loaded=false;ts=0;last=null;targets=[];duty=newDuty();dutyLoaded=false;document.querySelectorAll('dialog').forEach(shut);render()}
+if(!window.firebase)$('le').textContent='Could not load Firebase. Check your internet connection.';
+else{firebase.initializeApp(CFG);const auth=firebase.auth();
+$('lf').addEventListener('submit',e=>{e.preventDefault();$('le').textContent='';auth.signInWithEmailAndPassword($('l-em').value.trim(),$('l-pw').value).catch(err=>{const c=(err&&err.code)||'';$('le').textContent=({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'Enter a valid email address.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection, or the network is blocked.','auth/operation-not-supported-in-this-environment':'Open the website from its https link. It will not work from a downloaded file.','auth/unauthorized-domain':'This website address is not authorised in Firebase.'})[c]||('Sign-in failed ('+(c||'unknown error')+').')})});
+auth.onAuthStateChanged(u=>{if(u){$('login').hidden=true;$('app').hidden=false;start()}else{stop();$('app').hidden=true;$('login').hidden=false;$('l-pw').value=''}})}
+if(applyPlans())save();else render();
+setInterval(()=>{if(applyPlans())save()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&applyPlans())save()});
+})();
+</script>
+</body></html>
