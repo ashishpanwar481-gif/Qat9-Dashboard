@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="QAT"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0d11"><title>QAT Strength Dashboard</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="QAT"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#11131B"><title>QAT Strength Dashboard</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script>globalThis.tailwind=globalThis.tailwind||{};tailwind.config={theme:{extend:{colors:{present:'#0D6846','present-container':'#D7F3E6','on-present-container':'#06472F',leave:'#A23F0F','leave-container':'#FFEDE7','on-leave-container':'#6C2400','light-primary':'#004954','light-primary-container':'#0F6270','light-surface':'#F6FAFB','light-surface-container':'#EAEFF0','light-surface-container-low':'#F0F4F5','light-on-surface':'#181C1D','light-on-surface-variant':'#3F484B','light-outline-variant':'#BFC8CB','light-inverse-surface':'#2C3132','light-inverse-on-surface':'#EDF1F2','light-inverse-primary':'#8DD1E1'},fontFamily:{display:['"Space Grotesk"','sans-serif'],body:['"Geist"','sans-serif'],mono:['"Geist Mono"','monospace']}}}};</script>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>globalThis.tailwind=globalThis.tailwind||{};tailwind.config={theme:{extend:{colors:{present:'#0D6846','present-container':'#D7F3E6','on-present-container':'#06472F',leave:'#A23F0F','leave-container':'#FFEDE7','on-leave-container':'#6C2400','light-primary':'#004954','light-primary-container':'#0F6270','light-surface':'#F6FAFB','light-surface-container':'#EAEFF0','light-surface-container-low':'#F0F4F5','light-on-surface':'#181C1D','light-on-surface-variant':'#3F484B','light-outline-variant':'#BFC8CB','light-inverse-surface':'#2C3132','light-inverse-on-surface':'#EDF1F2','light-inverse-primary':'#8DD1E1'},fontFamily:{display:['"Archivo"','sans-serif'],body:['"Lato"','sans-serif'],mono:['"Spline Sans Mono"','monospace']}}}};</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 <style type="text/tailwindcss">
-:root{--o:#2a2f38}
+:root{--o:#434655}
 @layer base{
 body{@apply bg-light-surface text-light-on-surface font-body text-[13px] antialiased}
 h1{@apply font-display text-xl md:text-2xl font-bold tracking-tight m-0}
@@ -68,84 +68,123 @@ td.s{@apply bg-white}
 }
 
 html{color-scheme:dark}
-body{background:#0b0d11;color:#e7eaee}
-h1,h2,h3{color:#fff}a{color:#7db4ff}
-.top{background:#14171d;border-color:#2a2f38}
-.k,.card,#lf{background:#161a21;border-color:#2a2f38}.col{background:#12151b;border-color:#2a2f38}
-.k .kh,.mut,label{color:#8b94a3}
-button{background:#1d222b;border-color:#2a2f38;color:#e7eaee}button:hover{background:#262c37}
-button.pri{background:#2b6cd8;border-color:#2b6cd8;color:#fff}button.pri:hover{background:#3a7ae8}
-button.chip.on{background:#2b6cd8;border-color:#2b6cd8;color:#fff}
-button.pill.d{background:#12301f;border-color:#2e8a58;color:#7ee2a8}
-input,select,textarea{background:#0b0d11;border-color:#2a2f38;color:#fff}
-input[type=checkbox]{accent-color:#4da24f}
-.tag{background:#222834;color:#aeb7c4}.ok,.live{background:#12301f;color:#7ee2a8}.lv{background:#3a1d12;color:#ffb494}
-.logo{background:#2b6cd8}.text-present{color:#5fd39a}.text-leave{color:#ffb494}.text-light-primary{color:#7db4ff}
-.card:hover{border-color:#4f9cf9}
-th{background:#1d222b;color:#aeb7c4}th,td{border-color:#2a2f38}td.s{background:#161a21}th.s{background:#1d222b}.tw{border-color:#2a2f38}
-dialog{background:#0f1115;color:#e7eaee;border-color:#2a2f38}
-#toast{background:#262c37;border:1px solid #3a4150;color:#fff}
+body{background:#11131B;color:#E1E2ED}
+h1,h2,h3{color:#fff}a{color:#B4C5FF}
+.top{background:#191B23;border-color:#434655}
+.k,.card,#lf{background:#1D1F27;border-color:#434655}.col{background:#191B23;border-color:#434655}
+.k .kh,.mut,label{color:#C3C6D7}
+button{background:#282A32;border-color:#434655;color:#E1E2ED}button:hover{background:#32343D}
+button.pri{background:#2563EB;border-color:#2563EB;color:#fff}button.pri:hover{background:#3a7ae8}
+button.chip.on{background:#2563EB;border-color:#2563EB;color:#fff}
+button.pill.d{background:#064E3B;border-color:#10B981;color:#A7F3D0}
+input,select,textarea{background:#11131B;border-color:#434655;color:#fff}
+input[type=checkbox]{accent-color:#10B981}
+.tag{background:#32343D;color:#C3C6D7}.ok,.live{background:#064E3B;color:#A7F3D0}.lv{background:#582C00;color:#FFDBC7}
+.logo{background:#2563EB}.text-present{color:#5fd39a}.text-leave{color:#FFDBC7}.text-light-primary{color:#B4C5FF}
+.card:hover{border-color:#B4C5FF}
+th{background:#282A32;color:#C3C6D7}th,td{border-color:#434655}td.s{background:#1D1F27}th.s{background:#282A32}.tw{border-color:#434655}
+dialog{background:#11131B;color:#E1E2ED;border-color:#434655}
+#toast{background:#32343D;border:1px solid #434655;color:#fff}
 dialog.sheet{border:0;max-width:100vw}dialog.sheet.so{height:100dvh}
-dialog.sheet.m{width:min(94vw,34rem);height:auto;max-height:92dvh;margin:auto;border-radius:20px;border:1px solid #2a2f38}
+dialog.sheet.m{width:min(94vw,34rem);height:auto;max-height:92dvh;margin:auto;border-radius:20px;border:1px solid #434655}
 dialog.sheet::backdrop{background:rgba(0,0,0,.65)}
-.sheet .dh{background:#14171d;border-bottom:1px solid #2a2f38;padding:14px 16px;justify-content:flex-start;gap:12px}
+.sheet .dh{background:#191B23;border-bottom:1px solid #434655;padding:14px 16px;justify-content:flex-start;gap:12px}
 .sheet .dh h2{font-size:1.15rem;text-transform:uppercase;line-height:1.1}
-.sheet .sub{font:500 11px 'Geist Mono',monospace;letter-spacing:.08em;color:#8b94a3;text-transform:uppercase;margin-top:4px}
-.sheet .ic{width:44px;height:44px;border-radius:12px;border:1px solid #2b6cd8;background:#14233d;color:#7db4ff;display:flex;align-items:center;justify-content:center;flex:none}
+.sheet .sub{font:500 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;color:#C3C6D7;text-transform:uppercase;margin-top:4px}
+.sheet .ic{width:44px;height:44px;border-radius:12px;border:1px solid #2563EB;background:#1E2F5C;color:#B4C5FF;display:flex;align-items:center;justify-content:center;flex:none}
 .sheet .dh [data-act=close]{margin-left:auto;width:44px;height:44px;justify-content:center;border-radius:50%;padding:0}
-.sheet .db{padding:16px;gap:14px;background:#0f1115;flex:1;min-height:0}
+.sheet .db{padding:16px;gap:14px;background:#11131B;flex:1;min-height:0}
 .sheet .db *{min-width:0}
-.sheet .sec{border:1px solid #2a2f38;background:#161a21;border-radius:20px;padding:18px;display:grid;gap:14px;content-start:start}
-.sheet .sec>h3,.sheet .sec>.row>h3{color:#4f9cf9;font-size:1rem;text-transform:uppercase}
-.sheet label{font:500 11px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#8b94a3}
-.sheet label.row{font:500 14px 'Geist',sans-serif;text-transform:none;letter-spacing:0;color:#e7eaee}
+.sheet .sec{border:1px solid #434655;background:#1D1F27;border-radius:20px;padding:18px;display:grid;gap:14px;content-start:start}
+.sheet .sec>h3,.sheet .sec>.row>h3{color:#B4C5FF;font-size:1rem;text-transform:uppercase}
+.sheet label{font:500 11px 'Spline Sans Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#C3C6D7}
+.sheet label.row{font:500 14px 'Lato',sans-serif;text-transform:none;letter-spacing:0;color:#E1E2ED}
 .sheet input:not([type=checkbox]),.sheet select,.sheet textarea{width:100%;min-width:0;border-radius:14px;padding:12px 14px;font-size:15px;min-height:48px}
-.sheet input[type=date]{-webkit-appearance:none;appearance:none}
+input[type=date],input[type=month],.sheet input[type=date]{-webkit-appearance:auto;appearance:auto;color-scheme:dark;color:#fff!important;-webkit-text-fill-color:#fff;background-color:#11131B!important;min-height:48px;opacity:1}
+input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{color:#fff;-webkit-text-fill-color:#fff;text-align:left;min-height:1.4em;display:block}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=month]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.9}
+select option{background:#1D1F27;color:#fff}
+.dsh{display:block;font:600 12px 'Spline Sans Mono',monospace;color:#A7F3D0;margin-top:2px;text-transform:none;letter-spacing:0}
+.sheet .lbl{font:500 11px 'Spline Sans Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#C3C6D7}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1;min-width:64px;justify-content:center;font-weight:700}.seg button.on{background:#2563EB;border-color:#2563EB;color:#fff}
+.sheet .gc.Lm{background:repeating-linear-gradient(45deg,#582C00,#582C00 4px,#2a140b 4px,#2a140b 8px);border-color:#a23f0f;color:#FFDBC7}
+table.pt input{width:3.4rem;padding:6px;min-height:40px;text-align:center}
 .sheet input[type=checkbox]{width:20px;height:20px;flex:none}
 .sheet .g{grid-template-columns:1fr}@media(min-width:640px){.sheet .g{grid-template-columns:1fr 1fr}}
 .sheet .g>.w{grid-column:1/-1}
 .sheet button{border-radius:12px;min-height:44px}
-.sheet .card{background:#0f1115}
-.sheet #d-pick label.row{background:#0f1115;border:1px solid #2a2f38;border-radius:12px;padding:10px 12px}
-.sheet #d-pick label.row:has(input:checked){border-color:#4da24f;background:#10261a}
-.sheet .go,.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:700;background:#4da24f;border-color:#4da24f;color:#06150a}
+.sheet .card{background:#11131B}
+.sheet #d-pick label.row{background:#11131B;border:1px solid #434655;border-radius:12px;padding:10px 12px}
+.sheet #d-pick label.row:has(input:checked){border-color:#10B981;background:#064E3B}
+.sheet .go,.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:700;background:#10B981;border-color:#10B981;color:#002114}
 .go:hover{background:#5bb45e}
-.act{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#14171d;border-top:1px solid #2a2f38}
+.act{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#191B23;border-top:1px solid #434655}
 .act .go{flex:1}.act button:not(.go){flex:none;padding:0 16px}
 .sheet .tw{max-height:calc(100dvh - 250px)}.sheet .tw thead th{position:sticky;top:0;z-index:2}.sheet .tw th.s{z-index:3}
-.sheet .gc{width:36px;height:36px;min-height:0;padding:0;justify-content:center;border-radius:8px;font:600 13px 'Geist Mono',monospace;background:#0f1115;border:1px solid #2a2f38;color:#5d8fe0}
-.sheet .gc.D{background:#4da24f;border-color:#4da24f;color:#06150a}.sheet .gc.R{background:#2b6cd8;border-color:#2b6cd8;color:#fff}.sheet .gc.hint{border-style:dashed;border-color:#2b4a82}
-span.gc.L{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;font:600 13px 'Geist Mono',monospace;background:repeating-linear-gradient(45deg,#3a1d12,#3a1d12 4px,#2a140b 4px,#2a140b 8px);border:1px solid #a23f0f;color:#ffb494}
-th.gh{text-align:center;padding:6px 2px!important;min-width:44px}th.td{color:#7db4ff;box-shadow:inset 0 -2px #2b6cd8}th.su{color:#ffb494}
-.gf td{background:#12151b;font:600 12px 'Geist Mono',monospace;text-align:center}
+.sheet .gc{width:36px;height:36px;min-height:0;padding:0;justify-content:center;border-radius:8px;font:600 13px 'Spline Sans Mono',monospace;background:#11131B;border:1px solid #434655;color:#5d8fe0}
+.sheet .gc.D{background:#10B981;border-color:#10B981;color:#002114}.sheet .gc.R{background:#2563EB;border-color:#2563EB;color:#fff}.sheet .gc.hint{border-style:dashed;border-color:#2b4a82}
+span.gc.L{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;font:600 13px 'Spline Sans Mono',monospace;background:repeating-linear-gradient(45deg,#582C00,#582C00 4px,#2a140b 4px,#2a140b 8px);border:1px solid #a23f0f;color:#FFDBC7}
+th.gh{text-align:center;padding:6px 2px!important;min-width:44px}th.td{color:#B4C5FF;box-shadow:inset 0 -2px #2563EB}th.su{color:#FFDBC7}
+.gf td{background:#191B23;font:600 12px 'Spline Sans Mono',monospace;text-align:center}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.sheet .cd{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:4px 6px;min-height:52px;font-size:11px;gap:2px}
-.sheet .cd.h1{background:#3a1d12;border-color:#a23f0f}.sheet .cd.bad{background:#4a1414;border-color:#e05252}.sheet .cd.sel{outline:2px solid #4f9cf9}
-.bars{display:flex;gap:3px;align-items:flex-end;height:120px;overflow-x:auto}.bars div{flex:1;min-width:18px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;color:#8b94a3}.bars i{display:block;width:100%;background:#4da24f;border-radius:3px 3px 0 0}
-body.ro :is([data-act=tog],[data-act=edit],[data-act=padd],[data-act=pdel],[data-act=allp],[data-act=del],[data-act=tdel],[data-act=undo],[data-act=imp],#tf){display:none!important}
+.sheet .cd.h1{background:#582C00;border-color:#a23f0f}.sheet .cd.bad{background:#4a1414;border-color:#e05252}.sheet .cd.sel{outline:2px solid #B4C5FF}
+.bars{display:flex;gap:3px;align-items:flex-end;height:120px;overflow-x:auto}.bars div{flex:1;min-width:18px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;color:#C3C6D7}.bars i{display:block;width:100%;background:#10B981;border-radius:3px 3px 0 0}
+body.ro :is([data-act=tog],[data-act=edit],[data-act=padd],[data-act=pdel],[data-act=allp],[data-act=tdel],[data-act=undo],[data-act=imp],[data-act=seedreg],#tf){display:none!important}
+body.ro [data-act=del]:not(.own){display:none!important}
 body.ro :is([data-act=comp],[data-act=gcell]){pointer-events:none}
 dialog::backdrop{background:rgba(24,28,29,.45)}
 [hidden]{display:none!important}
+body{font-family:'Lato',sans-serif}
+.shell{max-width:30rem;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:24px}
+.shell main{display:flex;flex-direction:column;gap:24px;padding:0;max-width:none;margin:0}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ri{display:flex;align-items:center;gap:8px}
+.lg{width:44px;height:44px;border-radius:12px;background:#2563EB;color:#EEEFFF;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.shell h1{font:600 20px/26px Archivo,sans-serif;color:#E1E2ED}
+.shell h2,.shell h3{font:600 16px/22px Archivo,sans-serif;color:#E1E2ED}
+.bdg{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:4px;font:600 12px/16px 'Spline Sans Mono',monospace;font-variant-numeric:tabular-nums}
+.bdg.s{background:#064E3B;color:#A7F3D0}.bdg.w{background:#582C00;color:#FFDBC7}.bdg.g{background:#32343D;color:#C3C6D7}.bdg.s.lv{background:#582C00;color:#FFDBC7}
+#lv0::before{content:'';width:8px;height:8px;border-radius:50%;background:#10B981;display:inline-block}#lv0.lv::before{background:#F59E0B}
+.ib{width:40px;height:40px;padding:0;justify-content:center;border-radius:8px;background:#282A32;border:1px solid #434655;color:#C3C6D7;flex:none}
+.kc{border:1px solid #434655;background:#191B23;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.rowb{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.big{font:700 32px/36px Archivo,sans-serif;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.bar{display:flex;gap:4px;height:8px;border-radius:9999px;background:#32343D;overflow:hidden}.bar i{display:block;height:100%;border-radius:9999px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ico{width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pm{width:100%;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;background:#2563EB;border-color:#2563EB;color:#EEEFFF;font-weight:700}
+.pm:hover{background:#2563EB;opacity:.9}
+.lpc{width:100%;justify-content:space-between;padding:16px;border-radius:12px;background:#1D1F27;border-color:#434655;text-align:left}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mg button{padding:14px 12px;border-radius:12px;background:#1D1F27;justify-content:flex-start;gap:8px;text-align:left;font-weight:700}
+.mg button .material-symbols-outlined,.lpc .material-symbols-outlined{color:#B4C5FF}
+.ritem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:8px;background:#1D1F27;border:1px solid #434655}
+.sec0{display:flex;flex-direction:column;gap:12px}
+#kp{color:#10B981}#kl{color:#F59E0B}
 </style></head>
 <body>
 <div id="login" class="min-h-screen flex items-center justify-center p-4"><form id="lf" class="w-full max-w-sm rounded border border-light-outline-variant bg-white p-6 grid gap-4"><div class="row" style="flex-wrap:nowrap"><span class="logo"><span class="material-symbols-outlined">shield_person</span></span><div><h1>QAT Strength Dashboard</h1><div class="mut">Sign in to continue</div></div></div><label>Email<input id="l-em" type="email" autocomplete="username" required></label><label>Password<input id="l-pw" type="password" autocomplete="current-password" required></label><div id="le" class="text-xs text-leave" role="alert"></div><button class="pri justify-center">Sign in</button></form></div>
-<div id="app" hidden>
-<header class="top"><div class="row" style="flex-wrap:nowrap"><span class="logo"><span class="material-symbols-outlined">shield_person</span></span><div><div class="row"><h1>QAT Strength Dashboard</h1><span class="live" id="lv0">LIVE</span></div><div class="mut">Personnel nominal roll</div></div></div>
-<div class="row"><input id="bs" type="search" placeholder="Search name, force no, unit…" aria-label="Search personnel">
-<button data-act="open" data-d="pd"><span class="material-symbols-outlined">calendar_month</span>Leave Planner <span id="hpc" class="tag">0</span></button>
-<button data-act="open" data-d="rd"><span class="material-symbols-outlined">description</span>Daily Report</button><button data-act="open" data-d="ld"><span class="material-symbols-outlined">assignment</span>Duty List</button><button data-act="open" data-d="rg"><span class="material-symbols-outlined">grid_on</span>Duty Register</button><button data-act="open" data-d="mr"><span class="material-symbols-outlined">insights</span>Monthly Report</button><button data-act="open" data-d="ps"><span class="material-symbols-outlined">fact_check</span>Parade Statement</button><button class="pri" data-act="open" data-d="dd"><span class="material-symbols-outlined">badge</span>All Persons Details</button><button data-act="logout"><span class="material-symbols-outlined">logout</span>Log out</button></div></header>
-<div id="rb" hidden style="padding:8px 16px;background:#3a2a0f;color:#ffd9a0;font:500 12px/1.4 'Geist Mono',monospace;word-break:break-all"></div><main>
-<section class="kpis">
-<div class="k border-light-primary cursor-pointer hover:bg-light-surface-container-low" data-act="open" data-d="dd"><div class="kh text-light-primary"><span>Total Strength</span><span class="material-symbols-outlined">groups</span></div><div class="flex items-end justify-between gap-2"><b id="kt">38</b><span class="text-light-primary font-semibold inline-flex items-center gap-1">View all details<span class="material-symbols-outlined">arrow_forward</span></span></div></div>
-<div class="k"><div class="kh"><span>Present Strength</span><span class="b ok"><span class="material-symbols-outlined">person_check</span></span></div><div class="flex items-end justify-between gap-2"><b id="kp" class="text-present">38</b><span class="b ok" id="kpp"></span></div></div>
-<div class="k"><div class="kh"><span>On Leave</span><span class="b lv"><span class="material-symbols-outlined">event_busy</span></span></div><div class="flex items-end justify-between gap-2"><b id="kl" class="text-leave">0</b><span class="b lv" id="klp"></span></div></div>
+<div id="app" hidden><div class="shell">
+<header class="hd"><div class="ri"><span class="lg"><span class="material-symbols-outlined">shield_person</span></span><div style="display:flex;flex-direction:column;gap:4px"><div class="ri" style="flex-wrap:wrap"><h1>QAT Strength Dashboard</h1><span class="bdg s" id="lv0">LIVE</span></div><div class="mut">Personnel nominal roll</div></div></div><button class="ib" data-act="logout" aria-label="Log out" title="Log out"><span class="material-symbols-outlined">logout</span></button></header>
+<div id="rb" hidden style="padding:8px 12px;border-radius:8px;background:#582C00;color:#FFDBC7;font:600 12px/1.4 'Spline Sans Mono',monospace;word-break:break-all"></div>
+<main>
+<section class="sec0">
+<article class="kc"><div class="rowb"><span class="mut">Total Strength</span><span class="material-symbols-outlined mut">groups</span></div><div class="rowb" style="align-items:baseline"><b class="big" id="kt">38</b><button data-act="open" data-d="dd" style="border:0;background:transparent;padding:0;color:#B4C5FF">View all details<span class="material-symbols-outlined">arrow_forward</span></button></div><div class="bar"><i id="kbp" style="background:#10B981;width:66%"></i><i id="kbl" style="background:#F59E0B;width:34%"></i></div></article>
+<div class="split"><article class="kc" style="justify-content:space-between"><div class="rowb"><span class="mut">Present Strength</span><span class="ico" style="background:#064E3B;color:#A7F3D0"><span class="material-symbols-outlined">how_to_reg</span></span></div><b class="big" id="kp">25</b><span class="bdg s" id="kpp" style="align-self:flex-start"></span></article>
+<article class="kc" style="justify-content:space-between"><div class="rowb"><span class="mut">On Leave</span><span class="ico" style="background:#582C00;color:#FFDBC7"><span class="material-symbols-outlined">event_busy</span></span></div><b class="big" id="kl">13</b><span class="bdg w" id="klp" style="align-self:flex-start"></span></article></div>
 </section>
+<section class="sec0"><h2>Roster &amp; Reports</h2>
+<button class="pm" data-act="open" data-d="dd"><span class="material-symbols-outlined">badge</span>All Persons Details</button>
+<button class="lpc" data-act="open" data-d="pd"><span class="ri"><span class="ico" style="background:#33467E;color:#A4B6F5"><span class="material-symbols-outlined" style="color:#A4B6F5">calendar_month</span></span><span style="display:flex;flex-direction:column"><b>Leave Planner</b><span class="mut">Active &amp; scheduled leave</span></span></span><span class="ri"><span class="bdg g" id="hpc">0</span><span class="material-symbols-outlined">chevron_right</span></span></button>
+<div class="mg"><button data-act="open" data-d="rd"><span class="material-symbols-outlined">description</span>Daily Report</button><button data-act="open" data-d="ld"><span class="material-symbols-outlined">assignment</span>Duty List</button><button data-act="open" data-d="rg"><span class="material-symbols-outlined">grid_view</span>Duty Register</button><button data-act="open" data-d="ps"><span class="material-symbols-outlined">fact_check</span>Parade Statement</button></div>
+</section>
+<section class="sec0" id="alerts"></section>
 <section class="lst">
-<div id="alerts" class="lst"></div><div class="row" style="justify-content:space-between"><div><h2>Live Attendance Board</h2><div class="mut">Sorted by rank and seniority. Tap a button to update status.</div></div>
+<div class="row" style="justify-content:space-between"><div><h2>Live Attendance Board</h2><div class="mut">Sorted by rank and seniority. Tap a button to update status.</div></div>
 <div class="row" id="chips"></div><button data-act="allp">Mark all present</button></div>
 <div class="cols">
 <div class="col"><h3><span>Present</span><span class="b ok" id="cp">0</span></h3><div class="lst" id="pl"></div></div>
 <div class="col"><h3><span>On Leave</span><span class="b lv" id="cl">0</span></h3><div class="lst" id="ll"></div></div>
-</div></section><section class="lst"><h2>Activity log</h2><div class="lst" id="logl"></div></section></main></div>
+</div></section><section class="lst"><h2>Activity log</h2><div class="lst" id="logl"></div></section></main></div></div>
 
 <dialog id="dd" class="sheet big so"><div class="dh"><h2>All Personnel Details</h2><button data-act="close" data-d="dd" aria-label="Close">✕</button></div>
 <div class="db"><div class="row"><button class="pri" data-act="padd">+ Add person</button><button data-act="bk">Backup JSON</button><button data-act="imp">Import JSON</button><input type="file" id="imf" accept=".json,application/json" hidden></div><div class="row"><span id="tabs" class="row"></span>
@@ -167,13 +206,13 @@ dialog::backdrop{background:rgba(24,28,29,.45)}
 
 <dialog id="pd" class="sheet so pw"><div class="dh"><span class="ic"><span class="material-symbols-outlined">calendar_month</span></span><div><h2>Leave Planner</h2><div class="sub">Targets · Forecast · Leave</div></div><button data-act="close" data-d="pd" aria-label="Close">✕</button></div>
 <div class="db">
+<form id="pf" class="sec"><h3>Apni leave plan karo</h3><span class="mut">Jawan khud yahan apni leave daal sakta hai: naam chuno, leave type (EL / CL / RTU...), kab se kab tak. On Leave status from-date par apne aap lag jayega aur wapas aane ke baad Present ho jayega.</span><label>Naam<select id="p-sl" required></select></label><div class="g"><label>Leave type<select id="p-type"><option>EL (Earned Leave)</option><option>CL (Casual Leave)</option><option>Medical Leave</option><option>Course / Duty</option><option>RTU (Return to Unit)</option><option>Other</option></select></label><label>Remarks (optional)<input id="p-note"></label><label>Kab se (from date)<input id="p-from" type="date" required></label><label>Kab tak (to date, RTU me optional)<input id="p-to" type="date"></label><label class="w">Days<input id="p-days" type="number" min="1" inputmode="numeric"></label></div><span class="mut" id="p-imp">Select dates to preview present strength</span><button class="go">Leave plan save karo</button></form>
 <div class="sec"><h3>Check strength by date</h3><label>Date<input id="p-chk" type="date"></label><div class="row"><span class="b ok">Present <b id="c-pr"></b></span><span class="b lv">Planned leave <b id="c-lv"></b></span></div><div class="mut" id="c-nm"></div></div>
 <div class="sec"><h3>Strength forecast</h3><label>Window<select id="f-h" aria-label="Days ahead"><option value="30">Next 30 days</option><option value="60" selected>Next 60 days</option><option value="90">Next 90 days</option><option value="180">Next 180 days</option></select></label><div class="mut" id="f-sum"></div><div class="mut">Based on today's status and scheduled leave. Leave marked by hand without a plan is not carried into future days.</div><div class="lst" id="f-list"></div></div>
 <div class="sec"><h3>Month calendar</h3><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button data-act="cprev">‹</button><b id="cal-h"></b><button data-act="cnext">›</button></div><div id="cal-g" class="cal"></div><div class="mut" id="cal-n"></div></div>
 <div class="sec"><h3>Leave balance (this year)</h3><div class="g"><label>EL entitlement (days)<input id="lb-el" type="number" min="0" inputmode="numeric"></label><label>CL entitlement (days)<input id="lb-cl" type="number" min="0" inputmode="numeric"></label></div><div class="mut">EL/CL me planned leave bhi count hoti hai. Entitlement apne rule ke hisaab se badlo.</div><div class="lst" id="lb-list"></div></div>
 <form id="tf" class="sec"><h3>Strength target</h3><span class="mut">Example: on 1 Jan at least 20 must be present. Every leave you schedule is counted against it, and a leave that would break the target is blocked.</span><div class="g"><label>From date<input id="t-from" type="date" required></label><label>To date (optional)<input id="t-to" type="date"></label><label class="w">Present strength needed<input id="t-min" type="number" min="0" inputmode="numeric" required></label></div><button class="go">Set target</button></form>
 <div class="lst" id="t-list"></div>
-<form id="pf" class="sec"><h3>Schedule new leave</h3><span class="mut">Status changes to On Leave on the from date and back to Present after the to date, automatically. If someone returns early, tap Mark present.</span><label>Personnel<select id="p-sl" required></select></label><div class="g"><label>Leave type<select id="p-type"><option>EL (Earned Leave)</option><option>CL (Casual Leave)</option><option>Medical Leave</option><option>Course / Duty</option><option>Other</option></select></label><label>Remarks (optional)<input id="p-note"></label><label>From date<input id="p-from" type="date" required></label><label>To date<input id="p-to" type="date" required></label><label class="w">Days<input id="p-days" type="number" min="1" inputmode="numeric"></label></div><span class="mut" id="p-imp">Select dates to preview present strength</span><button class="go">Schedule leave</button></form>
 <div class="sec"><h3>Scheduled leave</h3><div class="lst" id="plist"></div></div>
 </div></dialog>
 
@@ -189,11 +228,12 @@ dialog::backdrop{background:rgba(24,28,29,.45)}
 </div>
 <div class="act"><button class="go" data-act="pdf"><span class="material-symbols-outlined">picture_as_pdf</span>Download Duty List PDF</button></div></dialog>
 <dialog id="lvd" class="sheet m"><form id="lvf"><div class="dh"><h2>Mark on leave</h2><button type="button" data-act="close" data-d="lvd" aria-label="Close">✕</button></div>
-<div class="db"><div id="l-who" class="n"></div><input type="hidden" id="l-sl"><div class="g">
-<label>Leave type<select id="l-type"><option>EL (Earned Leave)</option><option>CL (Casual Leave)</option><option>Medical Leave</option><option>Course / Duty</option><option>Other</option></select></label>
-<label>Number of days<input id="l-days" type="number" min="1" inputmode="numeric" required></label>
-<label>Going from<input id="l-from" type="date" required></label>
-<label>Returns on (DOA)<input id="l-doa" type="date" required></label>
+<div class="db"><div id="l-who" class="n"></div><input type="hidden" id="l-sl"><input type="hidden" id="l-type" value="EL (Earned Leave)">
+<div class="w" style="display:grid;gap:6px"><span class="lbl">Kaun si leave?</span><div class="seg" id="l-seg"><button type="button" class="on" data-act="ltype" data-v="EL (Earned Leave)">EL</button><button type="button" data-act="ltype" data-v="CL (Casual Leave)">CL</button><button type="button" data-act="ltype" data-v="Medical Leave">Medical</button><button type="button" data-act="ltype" data-v="RTU (Return to Unit)">RTU</button><button type="button" data-act="ltype" data-v="Other">Other</button></div></div>
+<div class="g">
+<label>Kitne din<input id="l-days" type="number" min="1" inputmode="numeric" required></label>
+<label>Kab se jaa raha hai<input id="l-from" type="date" required></label>
+<label class="w"><span id="l-dl">Wapas kab aayega (DOA)</span><input id="l-doa" type="date" required></label>
 <label class="w">Remarks (optional)<input id="l-note"></label></div>
 <span class="mut" id="l-imp"></span></div>
 <div class="dh" style="border:0;border-top:1px solid var(--o);justify-content:flex-end"><button type="button" data-act="close" data-d="lvd">Cancel</button><button class="pri">Mark on leave</button></div></form></dialog>
@@ -210,17 +250,15 @@ dialog::backdrop{background:rgba(24,28,29,.45)}
 </div>
 <div class="act"><button class="go" data-act="dorpdf"><span class="material-symbols-outlined">picture_as_pdf</span>Download Daily Report PDF</button><button data-act="dorpdf" data-sh="1" aria-label="Share"><span class="material-symbols-outlined">share</span></button></div></dialog>
 <dialog id="rg" class="sheet big so"><div class="dh"><span class="ic"><span class="material-symbols-outlined">grid_on</span></span><div><h2>Duty Register</h2><div class="sub">Date-wise · D / R / Leave</div></div><button data-act="close" data-d="rg" aria-label="Close">✕</button></div>
-<div class="db"><div class="sec"><div class="row" style="justify-content:space-between"><div class="row" style="flex-wrap:nowrap"><button data-act="gprev">‹</button><input id="g-m" type="month" style="width:11rem"><button data-act="gnext">›</button></div><button data-act="gsort" id="g-so">Sort: rank</button></div>
-<div class="row"><span class="b ok">D Duty</span><span class="b" style="background:#14233d;color:#7db4ff">R Rest</span><span class="b lv">L Leave</span><span class="b" style="background:#1d222b;color:#8b94a3">r = rest suggestion</span></div>
-<div class="mut">Box par tap: khali → D → R → khali. Leave wale din apne aap L dikhte hain (Leave Planner se), yahan se nahi badalte. D ke agle din halka "r" aata hai: rest ka suggestion.</div>
+<div class="db"><div class="sec"><div class="row" style="justify-content:space-between"><div class="row" style="flex-wrap:nowrap"><button data-act="gprev">‹</button><input id="g-m" type="month" style="width:11rem"><button data-act="gnext">›</button></div><div class="row"><button data-act="gsort" id="g-so">Sort: rank</button><button data-act="regpdf"><span class="material-symbols-outlined">picture_as_pdf</span>PDF</button><button data-act="seedreg"><span class="material-symbols-outlined">edit_note</span>Photo data bharo</button></div></div><div class="mut" id="g-cy"></div>
+<div class="row"><span class="b ok">D Duty</span><span class="b" style="background:#1E2F5C;color:#B4C5FF">R Rest</span><span class="b lv">L Leave</span><span class="b" style="background:#282A32;color:#C3C6D7">r = rest suggestion</span></div>
+<div class="mut">Box par tap: khali → D → R → L → khali. Leave Planner wali leave apne aap L dikhti hai. Register 26 tareekh se 26 tareekh tak chalta hai (month box = jis mahine ki 26 par khatam). D ke agle din halka "r" aata hai: rest ka suggestion.</div>
 <div class="tw" id="g-tw"><table><thead id="g-h"></thead><tbody id="g-b"></tbody><tfoot id="g-f"></tfoot></table></div></div></div></dialog>
-<dialog id="mr" class="sheet big so"><div class="dh"><span class="ic"><span class="material-symbols-outlined">insights</span></span><div><h2>Monthly Report</h2><div class="sub">Strength · Leave · Duty</div></div><button data-act="close" data-d="mr" aria-label="Close">✕</button></div>
-<div class="db"><div class="sec"><label>Month<input id="m-m" type="month"></label><div class="g" id="m-k"></div></div>
-<div class="sec"><h3>Daily present strength</h3><div class="bars" id="m-bars"></div></div>
-<div class="sec"><h3>Personnel summary</h3><div class="tw"><table><thead><tr><th class="s">Rank &amp; Name</th><th>Force no</th><th>EL</th><th>CL</th><th>Med</th><th>Other</th><th>Leave</th><th>Duty D</th><th>Rest R</th></tr></thead><tbody id="m-tb"></tbody></table></div></div></div>
-<div class="act"><button class="go" data-act="mpdf"><span class="material-symbols-outlined">picture_as_pdf</span>Download Monthly PDF</button><button data-act="mpdf" data-sh="1" aria-label="Share"><span class="material-symbols-outlined">share</span></button></div></dialog>
 <dialog id="ps" class="sheet so pw"><div class="dh"><span class="ic"><span class="material-symbols-outlined">fact_check</span></span><div><h2>Parade Statement</h2><div class="sub">Leave summary · Parade state</div></div><button data-act="close" data-d="ps" aria-label="Close">✕</button></div>
-<div class="db"><div class="sec"><div class="g"><label>As on date<input id="ps-date" type="date"></label><label>Unit name (heading ke liye)<input id="r-unit"></label></div><div class="mut">Leave marking/planner se bane days, DOA/DOD aur STR apne aap aate hain.</div></div></div>
+<div class="db"><div class="sec"><div class="g"><label>As on date<input id="ps-date" type="date"></label><label>Unit name (heading ke liye)<input id="r-unit"></label></div><button type="button" data-act="parlive">Live data se bharo (Leave Planner se)</button><div class="mut">Sab kuch edit ho sakta hai. Jo likhoge wahi PDF me jayega aur save rahega.</div></div>
+<div class="sec"><div class="row" style="justify-content:space-between"><h3>Wapas aane wale (DOA)</h3><button type="button" data-act="pradd" data-k="left">+ Row</button></div><div class="lst" id="ps-l"></div></div>
+<div class="sec"><div class="row" style="justify-content:space-between"><h3>Jaane wale (DOD)</h3><button type="button" data-act="pradd" data-k="right">+ Row</button></div><div class="lst" id="ps-r"></div></div>
+<div class="sec"><h3>Parade statement</h3><div class="mut">Sirf Posted STR aur On leave bharo, Present apne aap nikalta hai.</div><div class="tw"><table class="pt" id="ps-t"></table></div></div></div>
 <div class="act"><button class="go" data-act="lspdf"><span class="material-symbols-outlined">picture_as_pdf</span>Download Leave Summary + Parade PDF</button><button data-act="lspdf" data-sh="1" aria-label="Share"><span class="material-symbols-outlined">share</span></button></div></dialog>
 <div id="toast" role="status" hidden><span id="tm"></span><button data-act="undo" id="tu">Undo</button></div>
 
@@ -237,7 +275,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>d?d.split('-').reverse().join('/'):'';
 const addD=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10),nd=(f,t)=>Math.round((Date.parse(t+'T00:00:00Z')-Date.parse(f+'T00:00:00Z'))/864e5)+1,sh=x=>String(x.type||'').split(' ')[0];
-const lvTxt=x=>sh(x)+' '+nd(x.from,x.to)+' days · returns '+fmt(addD(x.to,1));
+const meMail=()=>((window.firebase&&firebase.auth().currentUser)||{}).email||'';
+const spanTxt=x=>x.to>'2090'?'from '+fmt(x.from)+' (return date nahi)':nd(x.from,x.to)+' days · '+fmt(x.from)+' to '+fmt(x.to)+' · returns '+fmt(addD(x.to,1));
+const lvTxt=x=>x.to>'2090'?sh(x)+' from '+fmt(x.from):sh(x)+' '+nd(x.from,x.to)+' days · returns '+fmt(addD(x.to,1));
 const REPF=['loc','date','strength','weather','patrols','sca','area','caso','ops','humint','locals','army','assess','sig','unit'];
 const hm=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -273,11 +313,11 @@ const open=d=>d.showModal?d.showModal():d.setAttribute('open','');
 const shut=d=>d.close?d.close():d.removeAttribute('open');
 
 function card(p,i){const pr=p.status==='present',a=act(p.sl),pn=a||plans.filter(x=>x.sl===p.sl&&x.from>today()).sort((x,y)=>x.from.localeCompare(y.from))[0];
-const meta=[p.rank||'—',p.unit||(p.name?'Attached':'—'),pr?(p.checkIn?'In '+p.checkIn:''):'On leave',pn?(a?(pr?'':lvTxt(a)):'Next leave '+fmt(pn.from)+' · '+nd(pn.from,pn.to)+' days'):''].filter(Boolean).join(' · ');
+const meta=[p.rank||'—',p.unit||(p.name?'Attached':'—'),pr?(p.checkIn?'In '+p.checkIn:''):'On leave',pn?(a?(pr?'':lvTxt(a)):'Next leave '+fmt(pn.from)+' · '+(pn.to>'2090'?sh(pn):nd(pn.from,pn.to)+' days')):''].filter(Boolean).join(' · ');
 return `<article class="card"><div><div class="row"><span class="tag">#${String(i).padStart(2,'0')}</span><span class="n${p.name?'':' mut'}">${esc(nm(p,i))}</span><span class="tag">${esc(p.forceNo||'—')}</span>${p.interest?`<span class="tag">${esc(p.interest)}</span>`:''}</div><div class="mut">${esc(meta)}</div></div>
 <div class="row"><button data-act="edit" data-sl="${p.sl}">Edit</button><button class="${pr?'':'pri'}" data-act="tog" data-sl="${p.sl}"><span class="material-symbols-outlined">${pr?'logout':'check_circle'}</span>${pr?'Mark on leave':'Mark present'}</button></div></article>`}
 function board(){const t=roster.length,pa=roster.filter(p=>p.status==='present'),la=roster.filter(p=>p.status!=='present'),pc=t?Math.round(pa.length/t*100):0;
-$('kt').textContent=t;$('kp').textContent=pa.length;$('kl').textContent=la.length;$('kpp').textContent=pc+'% on duty';$('klp').textContent=(100-pc)+'% away';
+$('kt').textContent=t;$('kp').textContent=pa.length;$('kl').textContent=la.length;$('kpp').textContent=pc+'% on duty';$('klp').textContent=(100-pc)+'% away';$('kbp').style.width=pc+'%';$('kbl').style.width=(100-pc)+'%';
 const f=p=>(team==='All'||cat(p)===team)&&match(p,q),fp=pa.filter(f),fl=la.filter(f);
 $('cp').textContent=fp.length;$('cl').textContent=fl.length;
 $('pl').innerHTML=fp.map((p,i)=>card(p,i+1)).join('')||'<p class="mut">No one matches this filter.</p>';
@@ -304,16 +344,16 @@ const gr=[];rows.forEach(r=>{const k=r.ids.join(',')+'|'+r.tg.map(g=>g.id).join(
 let lo=gr[0];gr.forEach(g=>{if(g.ids.length>lo.ids.length)lo=g});
 $('f-sum').textContent=lo?'Lowest in the next '+H+' days: '+(N-lo.ids.length)+'/'+N+' present ('+fmt(lo.s)+(lo.e!==lo.s?' to '+fmt(lo.e):'')+')':'';
 $('f-list').innerHTML=gr.map(g=>{const pr=N-g.ids.length,bad=g.tg.some(t=>pr<t.min),pct=N?Math.round(pr/N*100):0;
-return `<div class="card" style="display:grid;gap:6px"><div class="row" style="justify-content:space-between"><div class="n">${fmt(g.s)}${g.e!==g.s?' to '+fmt(g.e):''} <span class="mut">(${g.n} day${g.n>1?'s':''})</span></div><div class="row"><span class="b ${bad?'lv':'ok'}">${pr}/${N} present</span>${g.tg.length?`<span class="tag">target ${g.tg.map(t=>t.min).join(', ')}</span>`:''}</div></div><div style="height:8px;border-radius:4px;background:#2a2f38"><div style="height:8px;border-radius:4px;width:${pct}%;background:${bad?'#A23F0F':'#0D6846'}"></div></div>${g.ids.length?`<div class="row">${g.ids.map(sl=>{const p=get(sl);return p?`<span class="tag">${esc(p.name?p.rank+' '+p.name:'Slot '+sl)}</span>`:''}).join('')}</div>`:''}</div>`}).join('')||'<p class="mut">No data.</p>'}
-function prev(){const f=$('p-from').value,t=$('p-to').value,el=$('p-imp');if(!f||!t||t<f){el.textContent='Select dates to preview present strength';return}
-const sl=+$('p-sl').value,N=roster.length,vi=violation(sl,f,t);
+return `<div class="card" style="display:grid;gap:6px"><div class="row" style="justify-content:space-between"><div class="n">${fmt(g.s)}${g.e!==g.s?' to '+fmt(g.e):''} <span class="mut">(${g.n} day${g.n>1?'s':''})</span></div><div class="row"><span class="b ${bad?'lv':'ok'}">${pr}/${N} present</span>${g.tg.length?`<span class="tag">target ${g.tg.map(t=>t.min).join(', ')}</span>`:''}</div></div><div style="height:8px;border-radius:4px;background:#434655"><div style="height:8px;border-radius:4px;width:${pct}%;background:${bad?'#A23F0F':'#0D6846'}"></div></div>${g.ids.length?`<div class="row">${g.ids.map(sl=>{const p=get(sl);return p?`<span class="tag">${esc(p.name?p.rank+' '+p.name:'Slot '+sl)}</span>`:''}).join('')}</div>`:''}</div>`}).join('')||'<p class="mut">No data.</p>'}
+function prev(){const f=$('p-from').value,t=$('p-to').value,el=$('p-imp'),rtu=($('p-type').value||'').startsWith('RTU');if(!f||(!t&&!rtu)||(t&&t<f)){el.textContent='Select dates to preview present strength';return}
+const sl=+$('p-sl').value,N=roster.length,vi=violation(sl,f,t||f);
 el.textContent='On '+fmt(f)+': present '+(N-new Set([...onLeave(f),sl]).size)+'/'+N+(vi?' · BLOCKED: on '+fmt(vi.d)+' only '+vi.present+' present, target '+vi.min:'')}
 function planner(){$('hpc').textContent=plans.length;
 const sel=$('p-sl'),cur=sel.value;sel.innerHTML=roster.filter(p=>p.name).map(p=>`<option value="${p.sl}">${esc(p.rank)} ${esc(p.name)}</option>`).join('');if(cur)sel.value=cur;
 const ids=onLeave($('p-chk').value),t=roster.length;
 $('c-pr').textContent=(t-ids.length)+'/'+t;$('c-lv').textContent=ids.length;
 $('c-nm').textContent=ids.length?'On leave: '+ids.map(i=>nm(get(i))).join(', '):'All '+t+' personnel available on this date.';
-$('plist').innerHTML=[...plans].sort((a,b)=>a.from.localeCompare(b.from)).map(x=>{const p=get(x.sl);return `<div class="card"><div><div class="n">${esc(p?nm(p):'Unknown')}</div><div class="mut">${esc(x.type)} · ${nd(x.from,x.to)} days · ${fmt(x.from)} to ${fmt(x.to)} · returns ${fmt(addD(x.to,1))}${x.note?' · '+esc(x.note):''}</div></div><button data-act="del" data-id="${esc(x.id)}">Remove</button></div>`}).join('')||'<p class="mut">No leave scheduled yet.</p>';
+$('plist').innerHTML=[...plans].sort((a,b)=>a.from.localeCompare(b.from)).map(x=>{const p=get(x.sl);return `<div class="card"><div><div class="n">${esc(p?nm(p):'Unknown')}</div><div class="mut">${esc(x.type)} · ${spanTxt(x)}${x.note?' · '+esc(x.note):''}</div></div><button class="${x.by&&x.by===meMail()?'own':''}" data-act="del" data-id="${esc(x.id)}">Remove</button></div>`}).join('')||'<p class="mut">No leave scheduled yet.</p>';
 $('t-list').innerHTML=[...targets].sort((a,b)=>a.from.localeCompare(b.from)).map(g=>{const st=tgtStat(g);return `<div class="card"><div><div class="n">${fmt(g.from)}${g.to!==g.from?' to '+fmt(g.to):''} · need ${g.min} present</div><div class="mut">Allowed on leave ${st.allowed} · planned ${st.used} · ${st.left<0?'<b class="text-leave">'+(-st.left)+' over the limit</b>':st.left+' slot'+(st.left===1?'':'s')+' left'}</div></div><button data-act="tdel" data-id="${esc(g.id)}">Remove</button></div>`}).join('')||'<p class="mut">No target set.</p>';
 forecast();prev();cal();lbal()}
 const ovl=(sl,f,t)=>plans.some(x=>x.sl===sl&&x.from<=t&&f<=x.to);
@@ -324,18 +364,68 @@ function dlogSave(){if(!db||!can('duty'))return;const d=$('d-date').value||today
 function alerts(){const d=today(),d1=addD(d,1),rt=k=>plans.filter(x=>addD(x.to,1)===k&&get(x.sl)).map(x=>nm(get(x.sl))).join(', ')||'—',N=roster.filter(p=>p.name),dup=[];
 [['forceNo','Force no'],['butt','Butt no'],['body','Body no']].forEach(([f,l])=>{const s={};N.forEach(p=>{const v=String(p[f]||'').trim().toLowerCase();if(v)(s[v]=s[v]||[]).push(p.name)});Object.entries(s).forEach(([v,a])=>{if(a.length>1)dup.push(l+' '+v+' → '+a.join(', '))})});
 const pend=[['ame','AME'],['jdpt1','JDPT-1'],['jdpt2','JDPT-2'],['arcf','ARCF']].map(a=>a[1]+': '+N.filter(p=>!p[a[0]]).length+' pending').join(' · ');
-$('alerts').innerHTML=roster.length?`<div class="card"><div><div class="n">Wapas aane wale</div><div class="mut">Aaj: ${esc(rt(d))} · Kal: ${esc(rt(d1))}</div></div></div><div class="card"><div><div class="n">Training pending</div><div class="mut">${esc(pend)}</div></div></div>`+(dup.length?`<div class="card" style="border-color:#A23F0F"><div><div class="n text-leave">Duplicate numbers</div><div class="mut">${esc(dup.join(' | '))}</div></div></div>`:''):''}
-let gm=today().slice(0,7),gs=0,gfirst=0,cm=today().slice(0,7),cd='';
-function regUI(){const dlg=$('rg');if(!dlg.open)return;const[y,mo]=gm.split('-').map(Number),n=new Date(y,mo,0).getDate(),t=today(),ds=[...Array(n)].map((_,i)=>gm+'-'+String(i+1).padStart(2,'0')),rows0=roster.filter(p=>p.name),m=rot(),sc=$('g-tw'),sl0=sc.scrollLeft,st0=sc.scrollTop;
+const ret=k=>plans.filter(x=>x.to<'2090'&&addD(x.to,1)===k&&get(x.sl)).map(x=>({p:get(x.sl),x})),r0=ret(d),r1=ret(d1);
+$('alerts').innerHTML=roster.length?`<article class="kc"><div class="rowb"><div class="ri"><span class="material-symbols-outlined" style="color:#10B981">flight_land</span><h2>Wapas aane wale</h2></div><span class="bdg g">Aaj</span></div>${r0.map(o=>`<div class="ritem"><div><b>${esc(nm(o.p))}</b><div class="mut">${esc(o.p.rank||'')} · ${esc(sh(o.x))} se wapas</div></div><span class="bdg s">DUE TODAY</span></div>`).join('')||'<div class="mut">Aaj koi wapas nahi aa raha.</div>'}<div class="mut">Kal: ${esc(r1.map(o=>nm(o.p)).join(', ')||'—')}</div></article><article class="kc"><div class="n">Training pending</div><div class="mut">${esc(pend)}</div></article>`+(dup.length?`<article class="kc" style="border-color:#F59E0B"><div class="n text-leave">Duplicate numbers</div><div class="mut">${esc(dup.join(' | '))}</div></article>`:''):''}
+let gm=(()=>{const t=today();return +t.slice(8)>26?addD(t.slice(0,7)+'-01',32).slice(0,7):t.slice(0,7)})(),gs=0,gfirst=0,cm=today().slice(0,7),cd='';
+function cyc(m){const[y,mo]=m.split('-').map(Number);return days(new Date(Date.UTC(y,mo-2,1)).toISOString().slice(0,7)+'-26',m+'-26')}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function regUI(){const dlg=$('rg');if(!dlg.open)return;const t=today(),ds=cyc(gm),rows0=roster.filter(p=>p.name),m=rot(),sc=$('g-tw'),sl0=sc.scrollLeft,st0=sc.scrollTop;
 const lv={};ds.forEach(d=>lv[d]=d===t?new Set(roster.filter(p=>p.status!=='present').map(p=>p.sl)):new Set(onLeave(d)));
-const V=(d,sl)=>(dlog[d]||{})['s'+sl]||'',S={};rows0.forEach(p=>{const o={D:0,R:0,L:0};ds.forEach(d=>{if(lv[d].has(p.sl))o.L++;const v=V(d,p.sl);if(v==='D')o.D++;if(v==='R')o.R++});S[p.sl]=o});
+const V=(d,sl)=>(dlog[d]||{})['s'+sl]||'',isL=(d,sl)=>lv[d].has(sl)||V(d,sl)==='L',S={};
+rows0.forEach(p=>{const o={D:0,R:0,L:0};ds.forEach(d=>{if(isL(d,p.sl))o.L++;const v=V(d,p.sl);if(v==='D')o.D++;if(v==='R')o.R++});S[p.sl]=o});
 const rows=gs?[...rows0].sort((a,b)=>S[a.sl].D-S[b.sl].D||rp(a.rank)-rp(b.rank)||a.sl-b.sl):rows0,dn=['S','M','T','W','T','F','S'];
-$('g-m').value=gm;$('g-so').textContent=gs?'Sort: fewest duties':'Sort: rank';
-$('g-h').innerHTML='<tr><th>#</th><th class="s">Name · Force no</th>'+ds.map(d=>{const w=new Date(d+'T00:00:00Z').getUTCDay();return `<th class="gh${d===t?' td':''}${w===0?' su':''}" id="gh${d}">${+d.slice(8)}<br><span class="mut">${dn[w]}</span></th>`}).join('')+'<th>D</th><th>R</th><th>L</th><th>Last D</th></tr>';
-$('g-b').innerHTML=rows.map((p,i)=>`<tr><td>${i+1}</td><td class="s"><b>${esc(p.rank)}</b> ${esc(p.name)}<br><span class="mut">${esc(p.forceNo||'—')}</span></td>`+ds.map(d=>{if(lv[d].has(p.sl))return '<td><span class="gc L" title="On leave">L</span></td>';const v=V(d,p.sl),h=!v&&V(addD(d,-1),p.sl)==='D';return `<td><button class="gc ${v}${h?' hint':''}" data-act="gcell" data-sl="${p.sl}" data-d="${d}">${v||(h?'r':'')}</button></td>`}).join('')+`<td><b>${S[p.sl].D}</b></td><td>${S[p.sl].R}</td><td>${S[p.sl].L}</td><td>${m[p.sl].last?fmt(m[p.sl].last).slice(0,5):'—'}</td></tr>`).join('');
-const cn=(d,x)=>rows0.filter(p=>!lv[d].has(p.sl)&&V(d,p.sl)===x).length,ln=d=>rows0.filter(p=>lv[d].has(p.sl)).length,F=(lab,fn)=>`<tr class="gf"><td></td><td class="s"><b>${lab}</b></td>${ds.map(d=>`<td>${fn(d)}</td>`).join('')}<td colspan="4"></td></tr>`;
+$('g-m').value=gm;$('g-cy').textContent='Cycle: '+fmt(ds[0])+' se '+fmt(ds[ds.length-1])+' (26 se 26)';$('g-so').textContent=gs?'Sort: fewest duties':'Sort: rank';
+$('g-h').innerHTML='<tr><th>#</th><th class="s">Name · Force no</th>'+ds.map((d,i)=>{const w=new Date(d+'T00:00:00Z').getUTCDay();return `<th class="gh${d===t?' td':''}${w===0?' su':''}" id="gh${d}">${+d.slice(8)}<br><span class="mut">${i===0||d.slice(8)==='01'?MON[+d.slice(5,7)-1]:dn[w]}</span></th>`}).join('')+'<th>D</th><th>R</th><th>L</th><th>Last D</th></tr>';
+$('g-b').innerHTML=rows.map((p,i)=>`<tr><td>${i+1}</td><td class="s"><b>${esc(p.rank)}</b> ${esc(p.name)}<br><span class="mut">${esc(p.forceNo||'—')}</span></td>`+ds.map(d=>{if(lv[d].has(p.sl))return '<td><span class="gc L" title="On leave">L</span></td>';const v=V(d,p.sl),h=!v&&V(addD(d,-1),p.sl)==='D';return `<td><button class="gc ${v==='L'?'Lm':v}${h?' hint':''}" data-act="gcell" data-sl="${p.sl}" data-d="${d}">${v||(h?'r':'')}</button></td>`}).join('')+`<td><b>${S[p.sl].D}</b></td><td>${S[p.sl].R}</td><td>${S[p.sl].L}</td><td>${m[p.sl].last?fmt(m[p.sl].last).slice(0,5):'—'}</td></tr>`).join('');
+const cn=(d,x)=>rows0.filter(p=>!isL(d,p.sl)&&V(d,p.sl)===x).length,ln=d=>rows0.filter(p=>isL(d,p.sl)).length,F=(lab,fn)=>`<tr class="gf"><td></td><td class="s"><b>${lab}</b></td>${ds.map(d=>`<td>${fn(d)}</td>`).join('')}<td colspan="4"></td></tr>`;
 $('g-f').innerHTML=F('On duty (D)',d=>cn(d,'D'))+F('Rest (R)',d=>cn(d,'R'))+F('On leave (L)',ln)+F('Available',d=>rows0.length-ln(d)-cn(d,'D')-cn(d,'R'));
 sc.scrollLeft=sl0;sc.scrollTop=st0;if(gfirst){gfirst=0;const e=$('gh'+t);if(e)sc.scrollLeft=Math.max(0,e.offsetLeft-170)}}
+function makeRegPdf(){const J=window.jspdf;if(!J||!J.jsPDF){toast('PDF library did not load. Check your internet.');return}
+const ds=cyc(gm),t=today(),rows0=roster.filter(p=>p.name),LV={};ds.forEach(d=>LV[d]=d===t?new Set(roster.filter(p=>p.status!=='present').map(p=>p.sl)):new Set(onLeave(d)));
+const V=(d,sl)=>(dlog[d]||{})['s'+sl]||'',cell=(d,sl)=>{if(LV[d].has(sl)||V(d,sl)==='L')return'L';const v=V(d,sl);if(v)return v;return V(addD(d,-1),sl)==='D'?'-':''},u=($('r-unit').value||'').trim().toUpperCase();
+const doc=new J.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});doc.setFont('helvetica','bold');doc.setFontSize(10);
+const tt='DUTY REGISTER'+(u?' - '+u:'')+'   ( '+fmt(ds[0])+' TO '+fmt(ds[ds.length-1])+' )',w=doc.getTextWidth(tt);doc.text(tt,148.5,10,{align:'center'});doc.setLineWidth(.3);doc.line(148.5-w/2,11,148.5+w/2,11);
+doc.autoTable({startY:14,theme:'grid',head:[['SL','RANK & NAME',...ds.map(d=>d.slice(8)),'D']],body:rows0.map((p,i)=>[i+1,((p.rank||'')+' '+p.name).toUpperCase(),...ds.map(d=>cell(d,p.sl)),ds.filter(d=>V(d,p.sl)==='D').length]),styles:{font:'helvetica',fontSize:6,cellPadding:.6,lineColor:0,lineWidth:.15,textColor:0,halign:'center'},headStyles:{fillColor:255,textColor:0,fontStyle:'bold'},columnStyles:{0:{cellWidth:7},1:{cellWidth:50,halign:'left'}},margin:{left:6,right:6}});
+doc.setFontSize(7);doc.setFont('helvetica','normal');doc.text('D = Duty   R = Rest   L = Leave   - = Rest (after duty)',6,doc.lastAutoTable.finalY+5);
+doc.save('duty-register-'+ds[ds.length-1]+'.pdf');toast('Duty Register PDF downloaded.')}
+const SEED=[
+['ashish,panwar','','D.D.D.D.D..DDD.D.D.D.','Ashish'],
+['shivam,khatri,khatari','','.RD.D.D.D.D.LLLLLLLLL','Shivam'],
+['ritik','','.D..RLLLLLLLLD.DDD.DD','Ritik'],
+['parwin,parvin','','.D.D.D.D.D.D.DD.DDD.D','Parwin'],
+['suresh,yadav','HC','.D.D.D.RLLLLLLLLLLLL.','Suresh'],
+['saroj,yadav','HC','D.D.RD.D.D.D.D.DDDD.D','Saroj'],
+['vikram','','D.D.D.D.LLLLLLLLLLLLL','Vikram'],
+['rajkamal,kamal','','D.D.RD.D.D.DDD.DDDD.D','Rajkamal'],
+['nagraj','','D.RD.D.D.D.DDD.DDDD.D','Nagraj'],
+['nupul','','.D.D.D.RD.DD.DDDD.DDD','Nupul'],
+['asarf,ashraf','','.D.D..D.D.LLLLLLLLLLL','Asarf'],
+['manish','','.D.D.RD.D.DD.DDDLLLLL','Manish'],
+['bhanaram,bhana','','.D.D.D.D.DD.LLLLLLLLL','Bhanaram'],
+['sourav,halder','','D.D.D.RD.D.DDD.DD.LLL','Sourav'],
+['lokesh','','D.D.D.RD.DD.DDDD.DDD.','Lokesh'],
+['akshay,akshy','','D.RD.D.D.DD.DDD.LLLLL','Akshay'],
+['holi,sanker,shankar','','.D.D.D.D.RDDD.DDDD.DD','Shankar Holi'],
+['vinayak,vinavk','','D.D.D.RD.D.DDDD.LLLLL','Vinayak'],
+['kartik','','D.D.D.D.RD.DDD.DDDD.D','Kartik'],
+['bala','','.D.RD.D.D.DD.DDDD.DDD','K Bala'],
+['sarth','','..D.D.D.D.D.DDD.DDDD.','Sarth'],
+['jitender,jatinder,jitendra','','...D.D.D.D.D.D.DDDD..','Jitender'],
+['naidu,naydu','','..LL..D.D.DDD.DDDD.DD','Naidu'],
+['sujit','','........D.DDD.DDD.DDD','Sujit'],
+['anil','HC','..............DD.DDD.','Anil Kumar'],
+['mahadev','','.................DDD.','Mahadev'],
+['deepak','','...................DD','Deepak'],
+['ajay,jangid','','...................DD','Ajay'],
+['akhil','','...................DD','Akhil'],
+['jpyadav,jaiprakash','','....................D','JP Yadav']];
+let seedTried=false;
+function seedReg(auto){if(!db||!isA())return;db.child('dutyReg').once('value').then(s=>{const cur=s.val()||{},u={},miss=[];let n=0;
+SEED.forEach(([keys,rk,str,label])=>{const ks=keys.split(','),c=roster.filter(p=>p.name&&(!rk||String(p.rank||'').toUpperCase().startsWith(rk))).map(p=>({p,sc:ks.filter(k=>p.name.toLowerCase().replace(/[^a-z]/g,'').includes(k)).length})).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
+if(!c.length||(c[1]&&c[1].sc===c[0].sc)){miss.push(label);return}const sl=c[0].p.sl;n++;
+[...str].forEach((ch,i)=>{if(ch==='.')return;const d=i<5?'2026-11-'+(26+i):'2026-12-'+String(i-4).padStart(2,'0');if(!(cur[d]&&cur[d]['s'+sl]))u['dutyReg/'+d+'/s'+sl]=ch})});
+const fin=()=>{if(auto)db.child('settings/regSeed1').set(true);toast('Duty Register: '+n+' jawan bhare'+(miss.length?' · nahi mile: '+miss.join(', '):''))};
+if(Object.keys(u).length)db.update(u).then(fin).catch(()=>toast('Could not save register data'));else fin()}).catch(()=>{})}
 function cal(){const[y,mo]=cm.split('-').map(Number),n=new Date(y,mo,0).getDate(),w0=new Date(Date.UTC(y,mo-1,1)).getUTCDay(),N=roster.length;
 $('cal-h').textContent=new Date(Date.UTC(y,mo-1,1)).toLocaleString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
 let h=['S','M','T','W','T','F','S'].map(x=>`<div class="mut" style="text-align:center">${x}</div>`).join('')+'<div></div>'.repeat(w0);
@@ -344,19 +434,8 @@ $('cal-g').innerHTML=h;const ids=cd?onLeave(cd):[];$('cal-n').innerHTML=cd?`<b>$
 function lbal(){const y=+today().slice(0,4),a=y+'-01-01',b=y+'-12-31',u={};
 plans.forEach(x=>{if(x.to<a||x.from>b)return;const k=sh(x).toUpperCase(),o=u[x.sl]=u[x.sl]||{};o[k]=(o[k]||0)+nd(x.from<a?a:x.from,x.to>b?b:x.to)});
 ['el','cl'].forEach(k=>{if(document.activeElement!==$('lb-'+k))$('lb-'+k).value=ent[k]});
-const bar=(v,mx)=>`<div style="height:6px;border-radius:3px;background:#2a2f38"><div style="height:6px;border-radius:3px;width:${mx?Math.min(100,v/mx*100):0}%;background:${v>mx?'#e05252':'#4f9cf9'}"></div></div>`;
+const bar=(v,mx)=>`<div style="height:6px;border-radius:3px;background:#434655"><div style="height:6px;border-radius:3px;width:${mx?Math.min(100,v/mx*100):0}%;background:${v>mx?'#e05252':'#B4C5FF'}"></div></div>`;
 $('lb-list').innerHTML=roster.filter(p=>p.name).map(p=>{const q=u[p.sl]||{},e=q.EL||0,c=q.CL||0;return `<div class="card" style="display:grid;gap:6px"><div class="row" style="justify-content:space-between"><span class="n">${esc(p.rank+' '+p.name)}</span><span class="mut">EL ${e}/${ent.el} · CL ${c}/${ent.cl}${q.MEDICAL?' · Med '+q.MEDICAL:''}</span></div>${bar(e,ent.el)}${bar(c,ent.cl)}</div>`}).join('')}
-function mrData(){const m=$('m-m').value||today().slice(0,7),[y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate(),a=m+'-01',b=m+'-'+String(n).padStart(2,'0'),ds=days(a,b),N=roster.length,t=today();
-const rows=roster.filter(p=>p.name).map(p=>{const q={EL:0,CL:0,MED:0,OTH:0};plans.forEach(x=>{if(x.sl!==p.sl||x.to<a||x.from>b)return;const k=sh(x).toUpperCase(),kk=k==='EL'||k==='CL'?k:k==='MEDICAL'?'MED':'OTH';q[kk]+=nd(x.from<a?a:x.from,x.to>b?b:x.to)});const dd=r=>ds.filter(d=>(dlog[d]||{})['s'+p.sl]===r).length;return{p,...q,L:q.EL+q.CL+q.MED+q.OTH,D:dd('D'),R:dd('R')}});
-const pr=ds.map(d=>N-(hist[d]?hist[d].leave:d===t?roster.filter(p=>p.status!=='present').length:onLeave(d).length));return{m,ds,N,rows,pr}}
-function mrUI(){if(!$('mr').open)return;const D=mrData(),avg=Math.round(D.pr.reduce((a,b)=>a+b,0)/D.pr.length),lo=Math.min(...D.pr);
-$('m-k').innerHTML=[['Avg present',avg+'/'+D.N],['Lowest day',lo+'/'+D.N+' · '+fmt(D.ds[D.pr.indexOf(lo)]).slice(0,5)],['Leave days',D.rows.reduce((a,r)=>a+r.L,0)],['Duties (D)',D.rows.reduce((a,r)=>a+r.D,0)]].map(a=>`<div class="card" style="display:grid"><span class="mut">${a[0]}</span><b class="n">${a[1]}</b></div>`).join('');
-$('m-bars').innerHTML=D.ds.map((d,i)=>`<div title="${fmt(d)}: ${D.pr[i]}/${D.N}"><i style="height:${D.N?D.pr[i]/D.N*100:0}%"></i>${i+1}</div>`).join('');
-$('m-tb').innerHTML=D.rows.map(r=>`<tr><td class="s"><b>${esc(r.p.rank)}</b> ${esc(r.p.name)}</td><td>${esc(r.p.forceNo||'—')}</td><td>${r.EL||'·'}</td><td>${r.CL||'·'}</td><td>${r.MED||'·'}</td><td>${r.OTH||'·'}</td><td><b>${r.L}</b></td><td>${r.D}</td><td>${r.R}</td></tr>`).join('')}
-function makeMr(shr){const J=window.jspdf;if(!J||!J.jsPDF){toast('PDF library did not load. Check your internet.');return}const D=mrData(),doc=new J.jsPDF({unit:'mm',format:'a4'}),u=($('r-unit').value||'').toUpperCase();
-doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('MONTHLY STRENGTH, LEAVE & DUTY REPORT'+(u?' - '+u:''),105,14,{align:'center'});doc.setFontSize(10);doc.text('Month: '+D.m.split('-').reverse().join('/')+'   Posted STR: '+D.N+'   Avg present: '+Math.round(D.pr.reduce((a,b)=>a+b,0)/D.pr.length)+'   Lowest: '+Math.min(...D.pr),14,22);
-doc.autoTable({startY:26,theme:'grid',head:[['SL','RANK & NAME','FORCE NO','EL','CL','MED','OTH','LEAVE','DUTY','REST']],body:D.rows.map((r,i)=>[i+1,(r.p.rank+' '+r.p.name).toUpperCase(),r.p.forceNo||'',r.EL||'',r.CL||'',r.MED||'',r.OTH||'',r.L||'',r.D||'',r.R||'']),styles:{font:'helvetica',fontSize:8,cellPadding:1.2,lineColor:0,lineWidth:.2,textColor:0},headStyles:{fillColor:255,textColor:0,fontStyle:'bold'},margin:{left:10,right:10}});
-out(doc,'monthly-report-'+D.m+'.pdf',shr)||toast('Monthly PDF downloaded.')}
 function render(){board();alerts();drawer();planner();dutyUI()}
 
 function toggle(sl){const p=get(sl);if(!p)return;if(p.status==='present'){lvOpen(sl);return}last={sl,s:p.status,c:p.checkIn,a:p.auto,k:p.skip};
@@ -365,15 +444,15 @@ save();toast(nm(p)+' marked '+(p.status==='present'?'present':'on leave')+' · P
 const EF={name:'e-name',forceNo:'e-force',rank:'e-rank',unit:'e-unit',mob:'e-mob',arms:'e-arms',butt:'e-butt',body:'e-body',interest:'e-int',mag:'e-mag',amns:'e-amns',induction:'e-ind',age:'e-age'},CF=['ame','jdpt1','jdpt2','arcf'];
 function editOpen(sl){const p=sl?get(sl):{};if(!p)return;$('e-del').hidden=!sl;$('e-sl').value=sl;for(const k in EF)$(EF[k]).value=p[k]||'';CF.forEach(f=>$('e-'+f).checked=!!p[f]);open($('ed'))}
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,sl=+t.dataset.sl;if(['tog','comp','edit','padd','pdel','allp','del','undo','tdel','gcell','imp'].includes(a)&&!isA()){NA();return}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,sl=+t.dataset.sl;if(['tog','comp','edit','padd','pdel','allp','undo','tdel','gcell','imp','seedreg'].includes(a)&&!isA()){NA();return}
 if(a==='tog')toggle(sl);
 else if(a==='comp'){const p=get(sl),f=t.dataset.f;p[f]=!p[f];save();toast(nm(p)+': '+f.toUpperCase()+' '+(p[f]?'done':'not done'))}
 else if(a==='edit')editOpen(sl);
 else if(a==='chip'){team=t.dataset.v;board()}
 else if(a==='tab'){dst=t.dataset.v;drawer()}
-else if(a==='open'){if(t.dataset.d==='ld'){$('d-title').value=duty.title;$('d-con').value=duty.contacts;dutyUI()}if(t.dataset.d==='rd')$('r-date').value=today();open($(t.dataset.d));if(t.dataset.d==='rg'){gfirst=1;regUI()}if(t.dataset.d==='ps')$('ps-date').value=today();if(t.dataset.d==='mr'){$('m-m').value=today().slice(0,7);mrUI()}}
+else if(a==='open'){if(t.dataset.d==='ld'){$('d-title').value=duty.title;$('d-con').value=duty.contacts;dutyUI()}if(t.dataset.d==='rd')$('r-date').value=today();open($(t.dataset.d));if(t.dataset.d==='rg'){gfirst=1;regUI()}if(t.dataset.d==='ps'){$('ps-date').value=today();parUI()}}
 else if(a==='close')shut($(t.dataset.d));
-else if(a==='del'){plans=plans.filter(x=>x.id!==t.dataset.id);save();toast('Leave removed')}
+else if(a==='del'){const id=t.dataset.id,x=plans.find(y=>y.id===id);if(!x)return;if(!isA()&&!(can('lv')&&x.by&&x.by===meMail())){NA();return}plans=plans.filter(y=>y.id!==id);if(!isA()&&db){delete plansSyn[id];db.child('leavePlans/'+id).remove().catch(()=>toast('Could not remove (access)'))}save();toast('Leave removed')}
 else if(a==='undo'&&last){const p=get(last.sl);p.status=last.s;p.checkIn=last.c;p.auto=last.a;p.skip=last.k;last=null;save();$('toast').hidden=true}
 else if(a==='allp'){roster.forEach(p=>{if(p.status!=='present')arrive(p)});save();toast('Everyone marked present')}
 else if(a==='eqopen'){eqOpen=eqOpen===+t.dataset.i?-1:+t.dataset.i;dutyUI()}
@@ -395,33 +474,38 @@ else if(a==='padd')editOpen(0)
 else if(a==='pdel'){const k=+$('e-sl').value,p=get(k);if(p&&confirm('Delete '+nm(p)+'? Leave plans bhi hat jayenge.')){roster=roster.filter(x=>x.sl!==k);plans=plans.filter(x=>x.sl!==k);duty.picks=duty.picks.filter(x=>x.sl!==k);shut($('ed'));save();sdd();toast('Person deleted')}}
 else if(a==='imp')$('imf').click()
 else if(a==='bk'){const b=new Blob([JSON.stringify({roster,leavePlans:plans,targets,duty,dutyLog:dlog,at:new Date().toISOString()},null,1)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='qat-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
-else if(a==='gcell'){const d=t.dataset.d,k='s'+sl,c=(dlog[d]||{})[k]||'',nx=c===''?'D':c==='D'?'R':'';dlog[d]=dlog[d]||{};if(nx)dlog[d][k]=nx;else delete dlog[d][k];regUI();dutyUI();if(db)db.child('dutyReg/'+d+'/'+k).set(nx||null).catch(()=>{})}
+else if(a==='gcell'){const d=t.dataset.d,k='s'+sl,c=(dlog[d]||{})[k]||'',nx=c===''?'D':c==='D'?'R':c==='R'?'L':'';dlog[d]=dlog[d]||{};if(nx)dlog[d][k]=nx;else delete dlog[d][k];regUI();dutyUI();if(db)db.child('dutyReg/'+d+'/'+k).set(nx||null).catch(()=>{})}
 else if(a==='gprev'||a==='gnext'){const[y,mo]=gm.split('-').map(Number);gm=new Date(Date.UTC(y,mo-1+(a==='gnext'?1:-1),1)).toISOString().slice(0,7);regUI()}
 else if(a==='gsort'){gs=gs?0:1;regUI()}
 else if(a==='cprev'||a==='cnext'){const[y,mo]=cm.split('-').map(Number);cm=new Date(Date.UTC(y,mo-1+(a==='cnext'?1:-1),1)).toISOString().slice(0,7);cal()}
 else if(a==='cday'){cd=t.dataset.d;cal()}
-else if(a==='mpdf')makeMr(t.dataset.sh)
+else if(a==='regpdf')makeRegPdf()
+else if(a==='seedreg')seedReg(false)
+else if(a==='ltype')setLt(t.dataset.v)
+else if(a==='parlive'){if(!can('rep')){NA();return}if(confirm('Neeche ka data live leave planner se badal dein?')){par=livePar();parUI();parSave();toast('Live data se bhar diya')}}
+else if(a==='pradd'){if(!can('rep')){NA();return}par[t.dataset.k].push({n:'',lv:'',d:'',s:''});parUI();parSave()}
+else if(a==='prdel'){if(!can('rep')){NA();return}par[t.dataset.k].splice(+t.dataset.i,1);parUI();parSave()}
 else if(a==='logout'){if(window.firebase)firebase.auth().signOut()}
 else if(a==='preset')$('e-int').value=t.dataset.v});
 $('ef').addEventListener('submit',e=>{e.preventDefault();if(!isA()){NA();return}const s0=+$('e-sl').value;let p=get(s0);if(!p){if(s0)return;if(!$('e-name').value.trim()){toast('Enter name');return}p=norm({sl:Math.max(0,...roster.map(x=>x.sl))+1});roster.push(p)}
 for(const k in EF)p[k]=$(EF[k]).value.trim();CF.forEach(f=>p[f]=$('e-'+f).checked);save();shut($('ed'));toast('Details saved')});
-$('pf').addEventListener('submit',e=>{e.preventDefault();if(!can('lv')){NA();return}const f=$('p-from').value,t=$('p-to').value;
+$('pf').addEventListener('submit',e=>{e.preventDefault();if(!can('lv')){NA();return}const f=$('p-from').value,ty=$('p-type').value,rtu=ty.startsWith('RTU'),t=$('p-to').value||(rtu?'2099-12-31':'');
+if(!f||!t){toast('Select from and to dates');return}
 if(t<f){toast('To date is before from date');return}
-const vi=violation(+$('p-sl').value,f,t);if(vi){toast('Not allowed: on '+fmt(vi.d)+' only '+vi.present+' would be present, target is '+vi.min+'.');return}
-if(ovl(+$('p-sl').value,f,t)){toast('Already has leave in these dates');return}plans.push({id:Date.now().toString(36),sl:+$('p-sl').value,type:$('p-type').value,note:$('p-note').value.trim(),from:f,to:t});$('p-note').value='';save();toast('Leave scheduled')});
+const sl=+$('p-sl').value,vi=violation(sl,f,t);if(vi){toast('Not allowed: on '+fmt(vi.d)+' only '+vi.present+' would be present, target is '+vi.min+'.');return}
+if(ovl(sl,f,t)){toast('Already has leave in these dates');return}plans.push({id:Date.now().toString(36),sl,type:ty,note:$('p-note').value.trim(),from:f,to:t,by:meMail()});$('p-note').value='';save();toast('Leave scheduled')});
 $('tf').addEventListener('submit',e=>{e.preventDefault();if(!isA()){NA();return}const f=$('t-from').value,t=$('t-to').value||f,m=+$('t-min').value;
 if(t<f){toast('To date is before from date');return}
 if(m>roster.length){toast('Target is more than total strength ('+roster.length+').');return}
 targets.push({id:Date.now().toString(36),from:f,to:t,min:m});$('t-min').value='';save();toast('Target set')});
 $('imf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!isA()){NA();return}f.text().then(t=>{const j=JSON.parse(t),r=Array.isArray(j)?j:(j.roster?Object.values(j.roster):null);if(!r||!r.length){toast('Invalid file');return}if(!confirm('Roster ko '+r.length+' persons se replace karna hai?'))return;roster=sort(r.filter(Boolean).map(norm));if(j.leavePlans)plans=Object.values(j.leavePlans);if(j.targets)targets=Object.values(j.targets);loaded=true;save();toast('Imported '+r.length+' persons')}).catch(()=>toast('Invalid file'));e.target.value=''});
-$('g-m').addEventListener('change',e=>{if(e.target.value){gm=e.target.value;regUI()}});$('m-m').addEventListener('change',mrUI);$('ps').addEventListener('change',()=>{if(can('rep'))saveRep()});
+$('g-m').addEventListener('change',e=>{if(e.target.value){gm=e.target.value;regUI()}});$('ps').addEventListener('change',()=>{if(can('rep'))saveRep()});
 ['el','cl'].forEach(k=>$('lb-'+k).addEventListener('change',()=>{ent[k]=Math.max(0,+$('lb-'+k).value||0);if(db&&isA())db.child('settings/ent').set(ent);lbal()}));
-$('bs').addEventListener('input',e=>{q=e.target.value.trim();board()});
 $('ds').addEventListener('input',e=>{dq=e.target.value.trim();drawer()});
 $('di').addEventListener('change',e=>{dint=e.target.value;drawer()});
 $('p-chk').addEventListener('change',planner);
 $('f-h').addEventListener('change',forecast);
-['p-from','p-to','p-sl'].forEach(id=>$(id).addEventListener('change',prev));
+['p-from','p-to','p-sl','p-type'].forEach(id=>$(id).addEventListener('change',prev));
 $('p-chk').value=today();
 
 function dutyUI(){const m=rot();if(eqOpen>=duty.picks.length)eqOpen=-1;const s=new Set(duty.picks.map(x=>x.sl)),ql=($('d-q').value||'').trim();
@@ -465,16 +549,17 @@ $('d-q').addEventListener('input',dutyUI);
 $('d-date').value=today();
 document.addEventListener('change',e=>{if(!can('duty'))return;const c=e.target;if(c.dataset&&c.dataset.pick){const sl=+c.dataset.pick;if(c.checked){if(!duty.picks.some(x=>x.sl===sl))duty.picks.push({sl,eq:''})}else{duty.picks=duty.picks.filter(x=>x.sl!==sl);eqOpen=-1}dutyUI();sdd()}});
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!can('duty'))return;if(t.dataset.eq){const x=duty.picks.find(x=>x.sl===+t.dataset.eq);if(x){x.eq=t.value;sdd()}}else if(t.dataset.sog!==undefined&&t.dataset.f&&duty.sog[+t.dataset.sog]){duty.sog[+t.dataset.sog][t.dataset.f]=t.value;sdd()}});
-function lvOpen(sl){const p=get(sl);if(!p)return;$('l-sl').value=sl;$('l-who').textContent=p.rank+' '+nm(p);$('l-from').value=today();$('l-days').value='';$('l-doa').value='';$('l-note').value='';lvPrev();open($('lvd'))}
+function lvOpen(sl){const p=get(sl);if(!p)return;$('l-sl').value=sl;$('l-who').textContent=p.rank+' '+nm(p);$('l-from').value=today();$('l-days').value='';$('l-doa').value='';$('l-note').value='';setLt('EL (Earned Leave)');open($('lvd'))}
+function setLt(v){$('l-type').value=v;document.querySelectorAll('#l-seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const r=v.startsWith('RTU');$('l-days').required=!r;$('l-doa').required=!r;$('l-dl').textContent=r?'Wapas kab aayega (agar pata ho)':'Wapas kab aayega (DOA)';lvPrev()}
 function lvDays(){const f=$('l-from').value,n=+$('l-days').value;if(f&&n>0)$('l-doa').value=addD(f,n);lvPrev()}
 function lvDoa(){const f=$('l-from').value,d=$('l-doa').value;if(f&&d&&d>f)$('l-days').value=Math.round((Date.parse(d)-Date.parse(f))/864e5);lvPrev()}
-function lvPrev(){const f=$('l-from').value,d=$('l-doa').value,el=$('l-imp');if(!f||!d||d<=f){el.textContent='Enter the number of days or the return date';return}
-const sl=+$('l-sl').value,N=roster.length,vi=violation(sl,f,addD(d,-1));el.textContent='Returns '+fmt(d)+' · present on '+fmt(f)+': '+(N-new Set([...onLeave(f),sl]).size)+'/'+N+(vi?' · BLOCKED: on '+fmt(vi.d)+' only '+vi.present+' present, target '+vi.min:'')}
+function lvPrev(){const f=$('l-from').value,d=$('l-doa').value,el=$('l-imp'),r=$('l-type').value.startsWith('RTU');if(!f){el.textContent='Select the leave start date';return}if(!d||d<=f){el.textContent=r?'RTU: return date optional hai':'Enter the number of days or the return date';return}
+const sl=+$('l-sl').value,N=roster.length,vi=violation(sl,f,addD(d,-1));el.textContent='Wapas aayega '+fmt(d)+' · present on '+fmt(f)+': '+(N-new Set([...onLeave(f),sl]).size)+'/'+N+(vi?' · BLOCKED: on '+fmt(vi.d)+' only '+vi.present+' present, target '+vi.min:'')}
 $('l-days').addEventListener('input',lvDays);$('l-from').addEventListener('change',lvDays);$('l-doa').addEventListener('change',lvDoa);
-$('lvf').addEventListener('submit',e=>{e.preventDefault();if(!isA()){NA();return}const sl=+$('l-sl').value,f=$('l-from').value,d=$('l-doa').value;
-if(!f||!d||d<=f){toast('Enter days or return date');return}
-const t=addD(d,-1),vi=violation(sl,f,t);if(vi){toast('Not allowed: on '+fmt(vi.d)+' only '+vi.present+' would be present, target is '+vi.min+'.');return}
-if(ovl(sl,f,t)){toast('Already has leave in these dates');return}plans.push({id:Date.now().toString(36),sl,type:$('l-type').value,note:$('l-note').value.trim(),from:f,to:t});shut($('lvd'));save();toast(nm(get(sl))+' on leave · returns '+fmt(d))});
+$('lvf').addEventListener('submit',e=>{e.preventDefault();if(!isA()){NA();return}const sl=+$('l-sl').value,f=$('l-from').value,d=$('l-doa').value,ty=$('l-type').value,r=ty.startsWith('RTU');
+if(!f||(!r&&!d)||(d&&d<=f)){toast('Enter days or return date');return}
+const t=d?addD(d,-1):'2099-12-31',vi=violation(sl,f,t);if(vi){toast('Not allowed: on '+fmt(vi.d)+' only '+vi.present+' would be present, target is '+vi.min+'.');return}
+if(ovl(sl,f,t)){toast('Already has leave in these dates');return}plans.push({id:Date.now().toString(36),sl,type:ty,note:$('l-note').value.trim(),from:f,to:t,by:meMail()});shut($('lvd'));save();toast(nm(get(sl))+(d?' on leave · wapas aayega '+fmt(d):' marked '+ty.split(' ')[0]))});
 $('p-days').addEventListener('input',()=>{const f=$('p-from').value,n=+$('p-days').value;if(f&&n>0){$('p-to').value=addD(f,n-1);prev()}});
 $('p-from').addEventListener('change',()=>{const f=$('p-from').value,n=+$('p-days').value;if(f&&n>0){$('p-to').value=addD(f,n-1);prev()}});
 $('p-to').addEventListener('change',()=>{const f=$('p-from').value,t=$('p-to').value;if(f&&t>=f)$('p-days').value=nd(f,t)});
@@ -499,46 +584,61 @@ H('3. COORDINATION / SISTER AGENCIES');KV([['Army / IB:',r.army]]);
 H('4. OPERATIONAL ASSESSMENT',1);P(r.assess);
 H('5. SIGNIFICANT DEVELOPMENT (IF ANY)',1);P(r.sig);
 out(doc,'daily-report-'+r.date+'.pdf',shr)||toast('Daily report PDF downloaded.')}
+const PCOL=['AC','INSP','SI/GD','ASI/GD','HC/GD','HC/RO','CT/GD'];
+const PAR0={left:[['ASI - SANTOSH KR SINGH','25 EL','20/12/26','25'],['CT - AVINASH KHADE','24 EL','21/12/26','26'],['CT - BHANA RAM SAINI','16 EL','26/12/26','23'],['HC - BALDEV','27 EL','28/12/26','27'],['HC - SURESH YADAV','15 CL','28/12/26','27'],['HC - VIKRAM PAL','15 CL','28/12/26','27'],['CT - MD. ASHRAF','15 CL','28/12/26','27'],['INSP - RAMRAJ CHAUHAN','15 CL','29/12/26','28'],['SI - SHIVAM KR KHATRI','22 EL','01/01/27','29'],['CT - MANISH KR','20 EL','04/01/27','28'],['CT - VINAYAK V','27 EL','11/01/27','27'],['CT - AKSHAY MP','27 EL','11/01/27','27'],['CT - SOURAV HALDER','29 EL','13/01/27','28']],
+right:[['CT - NAUFAL S','20 EL','19/12/26','24'],['CT - K. BALA','22 EL','22/12/26','25'],['ASI - SANTOSH KR SINGH','16 EL','23/12/26','24'],['HC - JATINDER SINGH','27 EL','26/12/26','23'],['HC - SAROJ KR YADAV','27 EL','26/12/26','23'],['CT - LOKESH CHOUDHARY','06 EL','02/01/27','27'],['SI - PRAVEEN RAIBARI','20 EL','02/01/27','27'],['CT - SHARATH SM','27 EL','05/01/27','27'],['CT - NAGRAJ P','15 CL','09/01/27','25'],['CT - SHANKAR SURESH HOLI','15 CL','09/01/27','25'],['CT - B.S. NAIDU','20 EL','13/01/27','28'],['HC - ANIL KUMAR','20 EL','16/01/27','27'],['CT - K. BALA','15 EL','20/01/27','26'],['CT - SUJIT KR JHA','15 EL','21/01/27','25'],['CT - RAJKAMAL YADAV','20 EL','/01/27','']],
+post:[1,2,5,2,8,2,18],lv:[0,1,1,1,3,0,7]};
+const mkRows=a=>a.map(x=>({n:x[0],lv:x[1],d:x[2],s:x[3]}));
+let par=(()=>{try{const x=JSON.parse(localStorage.getItem('qat_par')||'null');if(x&&x.post&&x.lv)return x}catch(e){}return{left:mkRows(PAR0.left),right:mkRows(PAR0.right),post:[...PAR0.post],lv:[...PAR0.lv]}})(),parLoaded=false,ptm;
+const parSave=()=>{try{localStorage.setItem('qat_par',JSON.stringify(par))}catch(e){}clearTimeout(ptm);ptm=setTimeout(()=>{if(db&&can('rep'))db.child('parade').set(par).catch(()=>{})},700)};
+function parTot(){const s=a=>a.reduce((x,y)=>x+(+y||0),0);if(!$('pt-0'))return;$('pt-0').textContent=s(par.post);$('pt-1').textContent=s(par.lv);$('pt-2').textContent=s(par.post)-s(par.lv);PCOL.forEach((_,i)=>$('pp-'+i).textContent=(+par.post[i]||0)-(+par.lv[i]||0))}
+function parUI(){const dis=can('rep')?'':' disabled',rowH=(k,x,i)=>`<div class="card" style="display:grid;gap:6px"><input data-pr="${k}" data-i="${i}" data-f="n" value="${esc(x.n)}" placeholder="Rank - Name"${dis}><div class="row" style="flex-wrap:nowrap"><input data-pr="${k}" data-i="${i}" data-f="lv" value="${esc(x.lv)}" placeholder="25 EL" style="width:6rem"${dis}><input data-pr="${k}" data-i="${i}" data-f="d" value="${esc(x.d)}" placeholder="dd/mm/yy" style="flex:1"${dis}><input data-pr="${k}" data-i="${i}" data-f="s" value="${esc(x.s)}" placeholder="STR" inputmode="numeric" style="width:4.5rem"${dis}><button type="button" data-act="prdel" data-k="${k}" data-i="${i}">✕</button></div></div>`;
+$('ps-l').innerHTML=par.left.map((x,i)=>rowH('left',x,i)).join('')||'<p class="mut">Koi nahi.</p>';$('ps-r').innerHTML=par.right.map((x,i)=>rowH('right',x,i)).join('')||'<p class="mut">Koi nahi.</p>';
+const inp=(k,i)=>`<td><input data-pc="${k}" data-i="${i}" value="${+par[k][i]||0}" inputmode="numeric"${dis}></td>`;
+$('ps-t').innerHTML='<thead><tr><th>Particular</th>'+PCOL.map(c=>`<th>${c}</th>`).join('')+'<th>G/TOTAL</th></tr></thead><tbody><tr><td><b>Posted STR</b></td>'+PCOL.map((_,i)=>inp('post',i)).join('')+'<td><b id="pt-0"></b></td></tr><tr><td><b>On leave</b></td>'+PCOL.map((_,i)=>inp('lv',i)).join('')+'<td><b id="pt-1"></b></td></tr><tr><td><b>Present Str</b></td>'+PCOL.map((_,i)=>`<td id="pp-${i}"></td>`).join('')+'<td><b id="pt-2"></b></td></tr></tbody>';parTot()}
+$('ps').addEventListener('input',e=>{const t=e.target;if(!t.dataset||!can('rep'))return;if(t.dataset.pr){const x=par[t.dataset.pr][+t.dataset.i];if(x){x[t.dataset.f]=t.value;parSave()}}else if(t.dataset.pc){par[t.dataset.pc][+t.dataset.i]=+t.value||0;parTot();parSave()}});
+function livePar(){const d0=$('ps-date').value||today(),N=roster.length,f2=d=>{const a=d.split('-');return a[2]+'/'+a[1]+'/'+a[0].slice(2)},str=d=>String(N-onLeave(d).length),rn=p=>(String(p.rank||'').split('/')[0]+' - '+(p.name||'')).toUpperCase(),lv=d0===today()?new Set(roster.filter(p=>p.status!=='present').map(p=>p.sl)):new Set(onLeave(d0));
+const cur=plans.filter(x=>x.from<=d0&&d0<=x.to&&x.to<'2090'&&get(x.sl)).sort((a,b)=>a.to.localeCompare(b.to)),nxt=plans.filter(x=>x.from>d0&&get(x.sl)).sort((a,b)=>a.from.localeCompare(b.from));
+const left=cur.map(x=>({n:rn(get(x.sl)),lv:nd(x.from,x.to)+' '+sh(x).toUpperCase(),d:f2(addD(x.to,1)),s:str(addD(x.to,1))})),right=nxt.map(x=>({n:rn(get(x.sl)),lv:x.to>'2090'?'RTU':nd(x.from,x.to)+' '+sh(x).toUpperCase(),d:f2(x.from),s:str(x.from)}));
+const pc=r=>{r=(r||'').trim().toUpperCase();if(r==='AC'||r.startsWith('AC/'))return'AC';if(r.startsWith('INSP'))return'INSP';if(r.startsWith('ASI'))return'ASI/GD';if(r.startsWith('SI'))return'SI/GD';if(r.startsWith('HC/RO')||r.startsWith('HC/RQ'))return'HC/RO';if(r.startsWith('HC'))return'HC/GD';if(r.startsWith('CT'))return'CT/GD';return''};
+const post=PCOL.map(()=>0),lva=PCOL.map(()=>0);roster.forEach(p=>{const i=PCOL.indexOf(pc(p.rank));if(i<0)return;post[i]++;if(lv.has(p.sl))lva[i]++});return{left,right,post,lv:lva}}
 function makeLeavePdf(shr){const J=window.jspdf;if(!J||!J.jsPDF){toast('PDF library did not load. Check your internet.');return}
-const d0=$('ps-date').value||today(),N=roster.length,u=($('r-unit').value||'').trim().toUpperCase(),d2=n=>String(n).padStart(2,'0'),f2=d=>{const a=d.split('-');return a[2]+'/'+a[1]+'/'+a[0].slice(2)};
-const lv=d0===today()?new Set(roster.filter(p=>p.status!=='present').map(p=>p.sl)):new Set(onLeave(d0));
-const str=d=>N-onLeave(d).length,rn=p=>(String(p.rank||'').split('/')[0]+' - '+(p.name||'')).toUpperCase();
-const cur=plans.filter(x=>x.from<=d0&&d0<=x.to&&get(x.sl)).sort((a,b)=>a.to.localeCompare(b.to)),nxt=plans.filter(x=>x.from>d0&&get(x.sl)).sort((a,b)=>a.from.localeCompare(b.from));
-const Lf=cur.map(x=>[rn(get(x.sl)),nd(x.from,x.to)+' '+sh(x).toUpperCase(),f2(addD(x.to,1)),str(addD(x.to,1))]);
-roster.forEach(p=>{if(lv.has(p.sl)&&!cur.some(x=>x.sl===p.sl))Lf.push([rn(p),'','',''])});
-const Rt=nxt.map(x=>[rn(get(x.sl)),nd(x.from,x.to)+' '+sh(x).toUpperCase(),f2(x.from),str(x.from)]);
-const n=Math.max(Lf.length,Rt.length,1),row=(a,i)=>a?[d2(i+1)].concat(a):['','','','',''],Lb=[],Rb=[];for(let i=0;i<n;i++){Lb.push(row(Lf[i],i));Rb.push(row(Rt[i],i))}
+const d0=$('ps-date').value||today(),u=($('r-unit').value||'').trim().toUpperCase(),d2=n=>String(n).padStart(2,'0');
+const row=(a,i)=>a?[d2(i+1),a.n||'',a.lv||'',a.d||'',a.s||'']:['','','','',''],n=Math.max(par.left.length,par.right.length,1),Lb=[],Rb=[];for(let i=0;i<n;i++){Lb.push(row(par.left[i],i));Rb.push(row(par.right[i],i))}
 const mon=new Date(d0+'T00:00:00Z').toLocaleString('en-GB',{month:'short',timeZone:'UTC'});
 const doc=new J.jsPDF({unit:'mm',format:'a4'}),pw=210,ST={font:'helvetica',fontSize:7.5,cellPadding:1,lineColor:0,lineWidth:.2,textColor:0},HS={fillColor:255,textColor:0,fontStyle:'bold'},CS={0:{cellWidth:9},1:{cellWidth:39},2:{cellWidth:15},3:{cellWidth:17},4:{cellWidth:11}};
 const ul=(t,y)=>{doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(t,pw/2,y,{align:'center'});const w=doc.getTextWidth(t);doc.setLineWidth(.3);doc.line(pw/2-w/2,y+1,pw/2+w/2,y+1)};
-ul('Leave summary in R/O '+u+' for The Month of '+mon+'- '+d0.slice(0,4)+' As on '+fmt(d0),16);
+ul('Leave summary in R/O '+u+' for The Month of '+mon+'.- '+d0.slice(0,4)+' As on '+fmt(d0),16);
 const hd=l=>[['SL NO.','RANK & NAME','LEAVE',l,'STR']];
 doc.autoTable({startY:20,theme:'grid',head:hd('DOA'),body:Lb,styles:ST,headStyles:HS,columnStyles:CS,margin:{left:6}});const y1=doc.lastAutoTable.finalY;
 doc.autoTable({startY:20,theme:'grid',head:hd('DOD'),body:Rb,styles:ST,headStyles:HS,columnStyles:CS,margin:{left:108}});
 let y=Math.max(y1,doc.lastAutoTable.finalY)+8;if(y>250){doc.addPage();y=16}
 ul('PARADE STATEMENT IN R/O '+u+' AS ON '+fmt(d0),y);
-const COLS=['AC','INSP','SI/GD','ASI/GD','HC/GD','HC/RQ','CT/GD'],pc=r=>{r=(r||'').trim().toUpperCase();if(r==='AC'||r.startsWith('AC/'))return'AC';if(r.startsWith('INSP'))return'INSP';if(r.startsWith('ASI'))return'ASI/GD';if(r.startsWith('SI'))return'SI/GD';if(r.startsWith('HC/RQ'))return'HC/RQ';if(r.startsWith('HC'))return'HC/GD';if(r.startsWith('CT'))return'CT/GD';return r?'OTH':''};
-if(roster.some(p=>pc(p.rank)==='OTH'))COLS.push('OTH');const cnt=f=>{const c={};COLS.forEach(k=>c[k]=0);roster.filter(f).forEach(p=>{const k=pc(p.rank);if(k)c[k]++});return c};
-const z=(v,dash)=>v?d2(v):(dash?'-':'00'),rw=(lab,c,dash)=>[lab,...COLS.map(k=>z(c[k],dash)),z(COLS.reduce((a,k)=>a+c[k],0),dash)];
-doc.autoTable({startY:y+3,theme:'grid',head:[['Particular',...COLS,'G/TOTAL']],body:[rw('Posted STR',cnt(()=>true)),rw('On leave',cnt(p=>lv.has(p.sl)),1),rw('Present Str',cnt(p=>!lv.has(p.sl)))],styles:{...ST,fontSize:8.5,cellPadding:1.5},headStyles:HS,columnStyles:{[COLS.length+1]:{fontStyle:'bold'}},tableWidth:'wrap',margin:{left:22}});
+const s=a=>a.reduce((x,v)=>x+(+v||0),0),z=(v,dash)=>v?d2(v):(dash?'-':'00'),rw=(lab,a,dash)=>[lab,...PCOL.map((_,i)=>z(+a[i]||0,dash)),z(s(a),dash)],pr=PCOL.map((_,i)=>(+par.post[i]||0)-(+par.lv[i]||0));
+doc.autoTable({startY:y+3,theme:'grid',head:[['Particular',...PCOL,'G/TOTAL']],body:[rw('Posted STR',par.post),rw('On leave',par.lv,1),rw('Present Str',pr)],styles:{...ST,fontSize:8.5,cellPadding:1.5},headStyles:HS,columnStyles:{[PCOL.length+1]:{fontStyle:'bold'}},tableWidth:'wrap',margin:{left:22}});
 out(doc,'leave-summary-'+d0+'.pdf',shr)||toast('Leave summary PDF downloaded.')}
 function start(){db=firebase.database().ref('qat_5a_dashboard');
-db.child('dutyReg').on('value',s=>{dlog=s.val()||{};try{localStorage.setItem('qat_reg',JSON.stringify(dlog))}catch(e){}dutyUI();regUI();mrUI()},()=>{});db.child('history').on('value',s=>{hist=s.val()||{};mrUI()},()=>{});firebase.database().ref('.info/connected').on('value',s=>{const e=$('lv0');e.textContent=s.val()?'LIVE':'OFFLINE';e.classList.toggle('lv',!s.val())});
+db.child('dutyReg').on('value',s=>{dlog=s.val()||{};try{localStorage.setItem('qat_reg',JSON.stringify(dlog))}catch(e){}dutyUI();regUI()},()=>{});db.child('history').on('value',s=>{hist=s.val()||{}},()=>{});firebase.database().ref('.info/connected').on('value',s=>{const e=$('lv0');e.textContent=s.val()?'LIVE':'OFFLINE';e.classList.toggle('lv',!s.val())});
 db.child('log').limitToLast(30).on('value',s=>{$('logl').innerHTML=Object.values(s.val()||{}).reverse().map(x=>`<div class="mut">${esc(typeof x.t==='number'?new Date(x.t).toLocaleString('en-GB'):'')} · ${esc(x.u)} · ${esc(x.m)}</div>`).join('')||'<p class="mut">No activity yet.</p>'},()=>{});
 const H=(v,off)=>{if(!off&&v)try{localStorage.setItem('qat_cache',JSON.stringify(v))}catch(e){}
 if(!v||!v.roster){loaded=false;roster=[];plans=[];render();toast('No data found in the database. Import the roster JSON first.');return}
 if(v.duty&&!dutyLoaded){duty={title:v.duty.title||'',contacts:v.duty.contacts||'',sog:Object.values(v.duty.sog||{}),picks:Object.values(v.duty.picks||{}).map(x=>({...x,items:Object.values(x.items||{})})),equip:v.duty.equip?Object.values(v.duty.equip):[...DEF]};dutyLoaded=true;dutyUI()}
 if(v.settings&&v.settings.ent)ent={...ent,...v.settings.ent};if(v.report&&!repLoaded){REPF.forEach(f=>{if(f!=='date')$('r-'+f).value=v.report[f]||''});repLoaded=true}
+if(!$('r-unit').value)$('r-unit').value='Spl R/QAT - 09';
+if(v.parade&&!parLoaded){const P=v.parade,A=o=>Object.values(o||{});par={left:A(P.left),right:A(P.right),post:A(P.post),lv:A(P.lv)};while(par.post.length<7)par.post.push(0);while(par.lv.length<7)par.lv.push(0);parLoaded=true;try{localStorage.setItem('qat_par',JSON.stringify(par))}catch(e){}parUI()}else if(!v.parade&&!parLoaded&&isA()){parLoaded=true;db.child('parade').set(par).catch(()=>{})}
+if(isA()&&!(v.settings&&v.settings.regSeed1)&&!seedTried){seedTried=true;setTimeout(()=>seedReg(true),1500)}
 
 roster=sort(Object.values(v.roster).filter(Boolean).map(norm));plans=Object.values(v.leavePlans||{});plansSyn={};plans.forEach(x=>plansSyn[x.id]=JSON.stringify(x));targets=Object.values(v.targets||{});synced={};roster.forEach(p=>synced['s'+p.sl]=pj(p));if(isA()&&!Object.keys(v.roster).every(k=>/^s\d+$/.test(k))){const m={};roster.forEach(p=>m['s'+p.sl]=p);db.child('roster').set(m)}loaded=true;
 if(applyPlans())save();else render()};db.on('value',s=>H(s.val()),()=>toast('Access denied for this account.'));if(!navigator.onLine)try{const c=JSON.parse(localStorage.getItem('qat_cache')||'null');dlog=JSON.parse(localStorage.getItem('qat_reg')||'{}');if(c){H(c,1);toast('Offline: last saved data dikh raha hai')}}catch(e){}}
-function stop(){if(db){db.off();db.child('dutyReg').off();db.child('history').off();db.child('log').off();firebase.database().ref('.info/connected').off();db=null}dlog={};hist={};ROLE='';synced={};roster=[];plans=[];loaded=false;ts=0;last=null;targets=[];duty=newDuty();dutyLoaded=false;repLoaded=false;REPF.forEach(f=>{if(f!=='date')$('r-'+f).value=''});document.querySelectorAll('dialog').forEach(shut);render()}
+function stop(){if(db){db.off();db.child('dutyReg').off();db.child('history').off();db.child('log').off();firebase.database().ref('.info/connected').off();db=null}dlog={};hist={};ROLE='';synced={};roster=[];plans=[];loaded=false;ts=0;last=null;targets=[];duty=newDuty();dutyLoaded=false;repLoaded=false;parLoaded=false;seedTried=false;REPF.forEach(f=>{if(f!=='date')$('r-'+f).value=''});document.querySelectorAll('dialog').forEach(shut);render()}
 if(!window.firebase)$('le').textContent='Could not load Firebase. Check your internet connection.';
 else{firebase.initializeApp(CFG);const auth=firebase.auth();
 $('lf').addEventListener('submit',e=>{e.preventDefault();$('le').textContent='';auth.signInWithEmailAndPassword($('l-em').value.trim(),$('l-pw').value).catch(err=>{const c=(err&&err.code)||'';$('le').textContent=({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'Enter a valid email address.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection, or the network is blocked.','auth/operation-not-supported-in-this-environment':'Open the website from its https link. It will not work from a downloaded file.','auth/unauthorized-domain':'This website address is not authorised in Firebase.'})[c]||('Sign-in failed ('+(c||'unknown error')+').')})});
 auth.onAuthStateChanged(u=>{if(u){$('login').hidden=true;$('app').hidden=false;
 const rk='qat_role_'+u.uid,ck=(()=>{try{return localStorage.getItem(rk)||''}catch(e){return ''}})(),go=r=>{ROLE=r==='admin'||r==='viewer'?r:'';setRole(u);start()};
 Promise.race([firebase.database().ref('allowed/'+u.uid).once('value').then(x=>{const v=x.val();try{localStorage.setItem(rk,v||'')}catch(e){}return v},()=>ck),new Promise(r=>setTimeout(()=>r(ck),4000))]).then(go)}else{stop();$('app').hidden=true;$('login').hidden=false;$('l-pw').value=''}})}
+function dsh(){document.querySelectorAll('input[type=date]').forEach(i=>{let s=i.nextElementSibling;if(!s||!s.classList.contains('dsh')){s=document.createElement('span');s.className='dsh';i.after(s)}const t=i.value?'📅 '+fmt(i.value)+' ('+new Date(i.value+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+')':'Date select karo';if(s.textContent!==t)s.textContent=t})}
+setInterval(dsh,300);dsh();parUI();
 if(applyPlans())save();else render();
 setInterval(()=>{if(applyPlans())save()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&applyPlans())save()});
