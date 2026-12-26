@@ -163,6 +163,18 @@ dialog.sheet.so{width:min(100vw,80rem)}dialog.sheet.so.big{width:100vw}.sheet .d
 .sheet .db.two>.wide,.sheet .db.two>.mut{grid-column:1/-1}}
 dialog::backdrop{background:rgba(24,28,29,.45)}
 [hidden]{display:none!important}
+.fold>summary{cursor:pointer;padding:12px 2px;font-weight:700;font-size:15px}.fold[open]>summary{margin-bottom:8px}
+/* tablet layout */
+.fold>*+*{margin-top:12px}
+@media(min-width:700px){
+.d-wrap,.d-out{max-width:1100px}
+.d-wrap .d-2:not(.d-total .d-2){grid-template-columns:repeat(3,1fr)}
+.d-wrap button.d-m{min-height:104px}
+.cols{grid-template-columns:1fr 1fr!important}
+.sheet .db.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start}
+.sheet .db.two>.wide,.sheet .db.two>.mut{grid-column:1/-1}
+dialog.sheet.so,dialog.sheet.so.pw{width:min(100vw,64rem)}dialog.sheet.so.big{width:100vw}
+}
 </style><style>
 .d-wrap{width:100%;max-width:560px;margin:0 auto;display:grid;gap:12px}
 .d-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
@@ -220,13 +232,13 @@ dialog::backdrop{background:rgba(24,28,29,.45)}
 
 <dialog id="pd" class="sheet so pw"><div class="dh"><span class="ic"><span class="material-symbols-outlined">calendar_month</span></span><div><h2>Leave Planner</h2><div class="sub">Targets · Forecast · Leave</div></div><button data-act="close" data-d="pd" aria-label="Close">✕</button></div>
 <div class="db two">
+<form id="pf" class="sec"><h3>Plan your leave</h3><span class="mut">Status changes to On Leave on the from date and back to Present after the to date, automatically. If someone returns early, tap Mark present.</span><label>Personnel<select id="p-sl" required></select></label><div class="g"><label>Leave type<select id="p-type"><option>EL (Earned Leave)</option><option>CL (Casual Leave)</option><option>Medical Leave</option><option>Course / Duty</option><option>RTU (Return to Unit)</option><option>Other</option></select></label><label>Remarks (optional)<input id="p-note"></label><label>From date<input id="p-from" type="date" required></label><label>To date<input id="p-to" type="date" required></label><label class="w">Days<input id="p-days" type="number" min="1" inputmode="numeric"></label></div><span class="mut" id="p-imp">Select dates to preview present strength</span><button class="go">Schedule leave</button></form>
 <div class="sec"><h3>Check strength by date</h3><label>Date<input id="p-chk" type="date"></label><div class="row"><span class="b ok">Present <b id="c-pr"></b></span><span class="b lv">Planned leave <b id="c-lv"></b></span></div><div class="mut" id="c-nm"></div></div>
-<details class="sec" id="f-d"><summary>Strength forecast <span class="mut">· dabao to dekho</span></summary><div class="lst"><label>Window<select id="f-h" aria-label="Days ahead"><option value="30">Next 30 days</option><option value="60" selected>Next 60 days</option><option value="90">Next 90 days</option><option value="180">Next 180 days</option></select></label><div class="mut" id="f-sum"></div><div class="mut">Based on today's status and scheduled leave. Leave marked by hand without a plan is not carried into future days.</div><div class="lst" id="f-list"></div></div></details>
+<details class="sec" id="f-d"><summary><span>Strength forecast <span class="mut">(dabao to dekho)</span></span></summary><div class="lst"><label>Window<select id="f-h" aria-label="Days ahead"><option value="30">Next 30 days</option><option value="60" selected>Next 60 days</option><option value="90">Next 90 days</option><option value="180">Next 180 days</option></select></label><div class="mut" id="f-sum"></div><div class="mut">Based on today's status and scheduled leave. Leave marked by hand without a plan is not carried into future days.</div><div class="lst" id="f-list"></div></div></details>
 <div class="sec"><h3>Month calendar</h3><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button data-act="cprev">‹</button><b id="cal-h"></b><button data-act="cnext">›</button></div><div id="cal-g" class="cal"></div><div class="mut" id="cal-n"></div></div>
-<div class="sec"><h3>Leave balance (this year)</h3><div class="g"><label>EL entitlement (days)<input id="lb-el" type="number" min="0" inputmode="numeric"></label><label>CL entitlement (days)<input id="lb-cl" type="number" min="0" inputmode="numeric"></label></div><div class="mut">EL/CL me planned leave bhi count hoti hai. Entitlement apne rule ke hisaab se badlo.</div><div class="lst" id="lb-list"></div></div>
+<details class="sec fold"><summary>📁 Leave balance (this year)</summary><div class="g"><label>EL entitlement (days)<input id="lb-el" type="number" min="0" inputmode="numeric"></label><label>CL entitlement (days)<input id="lb-cl" type="number" min="0" inputmode="numeric"></label></div><div class="mut">EL/CL me planned leave bhi count hoti hai. Entitlement apne rule ke hisaab se badlo.</div><div class="lst" id="lb-list"></div></details>
 <form id="tf" class="sec"><h3>Strength target</h3><span class="mut">Example: on 1 Jan at least 20 must be present. Every leave you schedule is counted against it, and a leave that would break the target is blocked.</span><div class="g"><label>From date<input id="t-from" type="date" required></label><label>To date (optional)<input id="t-to" type="date"></label><label class="w">Present strength needed<input id="t-min" type="number" min="0" inputmode="numeric" required></label></div><button class="go">Set target</button></form>
 <div class="lst" id="t-list"></div>
-<form id="pf" class="sec"><h3>Apni leave plan karo</h3><span class="mut">Status changes to On Leave on the from date and back to Present after the to date, automatically. If someone returns early, tap Mark present.</span><label>Personnel<select id="p-sl" required></select></label><div class="g"><label>Leave type<select id="p-type"><option>EL (Earned Leave)</option><option>CL (Casual Leave)</option><option>Medical Leave</option><option>Course / Duty</option><option>RTU (Return to Unit)</option><option>Other</option></select></label><label>Remarks (optional)<input id="p-note"></label><label>From date<input id="p-from" type="date" required></label><label>To date<input id="p-to" type="date" required></label><label class="w">Days<input id="p-days" type="number" min="1" inputmode="numeric"></label></div><span class="mut" id="p-imp">Select dates to preview present strength</span><button class="go">Schedule leave</button></form>
 <div class="sec wide"><h3>Scheduled leave</h3><div class="lst" id="plist"></div></div>
 </div></dialog>
 
@@ -585,7 +597,7 @@ const mon=new Date(d0+'T00:00:00Z').toLocaleString('en-GB',{month:'short',timeZo
 const doc=new J.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),pw=297,NAVY=[11,26,46],GOLD=[224,161,0],GRN=[22,101,52],RED=[153,27,27],BLUE=[30,58,138],W=[255,255,255];
 const ST={font:'helvetica',fontSize:8,cellPadding:1,lineColor:[148,163,184],lineWidth:.2,textColor:[17,24,39],halign:'center'},CS={0:{cellWidth:12},1:{cellWidth:60,halign:'left'},2:{cellWidth:22},3:{cellWidth:26},4:{cellWidth:15,fontStyle:'bold',fillColor:[254,243,199]}};
 const box=(c,x,y,w,h)=>{doc.setFillColor(...c);doc.rect(x,y,w,h,'F')},txt=(t,x,y,sz,c,al)=>{doc.setFont('helvetica','bold');doc.setFontSize(sz);doc.setTextColor(...c);doc.text(String(t),x,y,{align:al||'left'})};
-box(NAVY,10,8,277,17);box(GOLD,10,25,277,1.4);txt(u,15,16,16,W);txt('Leave summary for '+mon+' '+d0.slice(0,4)+', as on '+fmt(d0),15,22,9,[203,213,225]);box(RED,247,12,36,9);txt('QAT-09',265,18.3,13,W,'center');
+box(NAVY,10,8,277,17);box(GOLD,10,25,277,1.4);txt(u||'SPL R/QAT - 09',15,16,16,W);txt('Leave summary for '+mon+' '+d0.slice(0,4)+', as on '+fmt(d0),15,22,9,[203,213,225]);box(RED,247,12,36,9);txt('QAT-09',265,18.3,13,W,'center');
 const onN=roster.filter(p=>lv.has(p.sl)).length;
 [['Posted STR',N,BLUE],['On leave',onN,RED],['Present STR',N-onN,GRN]].forEach((c,i)=>{const x=10+i*93;box(c[2],x,28.5,91,9);txt(c[0],x+4,34.5,10,W);txt(c[1],x+87,35.2,15,W,'right')});
 const tbl=(title,c,tint,col,body,x)=>{doc.setPage(1);box(c,x,40,135,6);txt(title,x+3,44.2,9,W);
